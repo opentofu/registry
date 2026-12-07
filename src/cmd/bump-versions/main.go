@@ -51,6 +51,10 @@ func main() {
 	}
 
 	err = modules.Parallel(200, func(m module.Module) error {
+		// Temporarilly disable due to https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844
+		if m.Namespace == "hashicorp" || m.Namespace == "opentofu" {
+			return nil
+		}
 		return m.UpdateMetadataFile()
 	})
 	if err != nil {
@@ -64,6 +68,10 @@ func main() {
 		os.Exit(1)
 	}
 	err = providers.Parallel(200, func(p provider.Provider) error {
+		// Temporarilly disable due to https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844
+		if p.Namespace == "hashicorp" || p.Namespace == "opentofu" {
+			return nil
+		}
 		return p.UpdateMetadataFile()
 	})
 	if err != nil {
