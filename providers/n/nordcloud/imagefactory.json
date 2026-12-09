@@ -1,6 +1,80 @@
 {
   "versions": [
     {
+      "version": "1.15.1",
+      "protocols": [
+        "5.0"
+      ],
+      "shasums_url": "https://github.com/nordcloud/terraform-provider-imagefactory/releases/download/v1.15.1/terraform-provider-imagefactory_1.15.1_SHA256SUMS",
+      "shasums_signature_url": "https://github.com/nordcloud/terraform-provider-imagefactory/releases/download/v1.15.1/terraform-provider-imagefactory_1.15.1_SHA256SUMS.sig",
+      "targets": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "filename": "terraform-provider-imagefactory_1.15.1_darwin_amd64.zip",
+          "download_url": "https://github.com/nordcloud/terraform-provider-imagefactory/releases/download/v1.15.1/terraform-provider-imagefactory_1.15.1_darwin_amd64.zip",
+          "shasum": "ff7846d190a13be68c776d8accaa12dca46fe81eacfbcda3e1b6b5b21fead4e9",
+          "h1": "h1:KehPejWr5YnYZEeLREX+MlBje+iTM9W4JLfRxtKFA7Y=",
+          "size": 7041269
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "filename": "terraform-provider-imagefactory_1.15.1_darwin_arm64.zip",
+          "download_url": "https://github.com/nordcloud/terraform-provider-imagefactory/releases/download/v1.15.1/terraform-provider-imagefactory_1.15.1_darwin_arm64.zip",
+          "shasum": "dede1cf6a09f4816d406d446a7bfd46b7cbd78029e06c3f6a2d77f07a5462bb5",
+          "h1": "h1:tcsfmHAbKoFz6kPmB40i+M5E5rwzfcdjnwBZrB4VMsQ=",
+          "size": 6451990
+        },
+        {
+          "os": "linux",
+          "arch": "386",
+          "filename": "terraform-provider-imagefactory_1.15.1_linux_386.zip",
+          "download_url": "https://github.com/nordcloud/terraform-provider-imagefactory/releases/download/v1.15.1/terraform-provider-imagefactory_1.15.1_linux_386.zip",
+          "shasum": "7e1d29e72d5ddeb8410d889809f0c35275d2d42a36f2f1b81d37e4a6e24b94b5",
+          "h1": "h1:gExRPxAZ9iJ9MG6cSM0a8sipkNRsV8ah6Q3JXvEiwbw=",
+          "size": 6564056
+        },
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "terraform-provider-imagefactory_1.15.1_linux_amd64.zip",
+          "download_url": "https://github.com/nordcloud/terraform-provider-imagefactory/releases/download/v1.15.1/terraform-provider-imagefactory_1.15.1_linux_amd64.zip",
+          "shasum": "4da5339a76e5ee8ca73c74f33dbd9e8f00b7d5adacd8d5cac6cc722cadfd14dc",
+          "h1": "h1:Q3TZ+zaeLXfMjLKtf7fOE9oJysEZfotUYFXBuwqMmHg=",
+          "size": 6882887
+        },
+        {
+          "os": "linux",
+          "arch": "arm",
+          "filename": "terraform-provider-imagefactory_1.15.1_linux_arm.zip",
+          "download_url": "https://github.com/nordcloud/terraform-provider-imagefactory/releases/download/v1.15.1/terraform-provider-imagefactory_1.15.1_linux_arm.zip",
+          "shasum": "52d34f4b3bf0c7b5e0c9778f8a52181ecff74fcd50704d529b0472c18128b6f6",
+          "h1": "h1:/XIT7xwU5pF0zzEjCoUI1LekdiJfQ/eZ0JWUDRK5bhQ=",
+          "size": 6504137
+        },
+        {
+          "os": "windows",
+          "arch": "386",
+          "filename": "terraform-provider-imagefactory_1.15.1_windows_386.zip",
+          "download_url": "https://github.com/nordcloud/terraform-provider-imagefactory/releases/download/v1.15.1/terraform-provider-imagefactory_1.15.1_windows_386.zip",
+          "shasum": "8229875c67c3f8fac25e6262854c08a2d4ad8fd8179bb26daf2f6fb1ac64d40a",
+          "h1": "h1:caY4fiuG82QBxt5oU5PuWmNg3/10LitjFZ4LnaW0yEs=",
+          "size": 6887101
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "filename": "terraform-provider-imagefactory_1.15.1_windows_amd64.zip",
+          "download_url": "https://github.com/nordcloud/terraform-provider-imagefactory/releases/download/v1.15.1/terraform-provider-imagefactory_1.15.1_windows_amd64.zip",
+          "shasum": "aa9bb4f331bd8efc9ea296fd6d6c841eb4b047dddd828454aafc496d6cfbb977",
+          "h1": "h1:fY0WHIcL4eRBV5n5VHH+4J9keCb8hUxA9RD/GhA+pkc=",
+          "size": 7065342
+        }
+      ],
+      "discovered": "2026-12-09T12:28:00.462276695Z"
+    },
+    {
       "version": "1.15.0",
       "protocols": [
         "5.0"
@@ -2367,23 +2441,6 @@
         }
       ],
       "discovered": "2026-04-21T00:00:00Z"
-    }
-  ],
-  "versions_errors": [
-    {
-      "version": "1.15.1",
-      "message": "checksums not found in release",
-      "utc_time": "2026-12-09T08:47:28.573360107Z"
-    },
-    {
-      "version": "1.15.1",
-      "message": "checksums not found in release",
-      "utc_time": "2026-12-09T09:22:45.109606534Z"
-    },
-    {
-      "version": "1.15.1",
-      "message": "checksums not found in release",
-      "utc_time": "2026-12-09T10:27:37.732980948Z"
     }
   ]
 }
