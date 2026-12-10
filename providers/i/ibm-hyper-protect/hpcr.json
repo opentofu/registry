@@ -1,6 +1,135 @@
 {
   "versions": [
     {
+      "version": "1.19.1",
+      "protocols": [
+        "5.0",
+        "6.0"
+      ],
+      "shasums_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_SHA256SUMS",
+      "shasums_signature_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_SHA256SUMS.sig",
+      "targets": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "filename": "terraform-provider-hpcr_1.19.1_darwin_amd64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_darwin_amd64.zip",
+          "shasum": "15039f0d0227b092a1434277c5861fb39ad952f93a40bc0b181b0fbdc45643ad",
+          "h1": "h1:vF6V4zcKxZclWIx74UVKAsH8bouqm7gJQOzwDW66FcY=",
+          "size": 7940044
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "filename": "terraform-provider-hpcr_1.19.1_darwin_arm64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_darwin_arm64.zip",
+          "shasum": "24e545dea9e9f9e46e88a0170d9a3762d6e1080938a9a6dcc5da1f1ded078174",
+          "h1": "h1:y63Zdeoa+cEFzwEcX5x3/fHZG6mTu2jGrHFOsJGffsY=",
+          "size": 7363609
+        },
+        {
+          "os": "freebsd",
+          "arch": "386",
+          "filename": "terraform-provider-hpcr_1.19.1_freebsd_386.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_freebsd_386.zip",
+          "shasum": "5f44281da8d941bd31f9a14f4bfe98c2b757546a4ea11aedfe88d98977d4bd7d",
+          "h1": "h1:YLF7B6gemM1IBijIG+TqKmMl/VEsM3LsnFGWWXXtTKU=",
+          "size": 7327918
+        },
+        {
+          "os": "freebsd",
+          "arch": "amd64",
+          "filename": "terraform-provider-hpcr_1.19.1_freebsd_amd64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_freebsd_amd64.zip",
+          "shasum": "7d86e0e970c97bb6264a82fb6d002b00332569edcb950b3f3b8a2bffc90d648a",
+          "h1": "h1:I/4oBh7jLkAGMh1edQ58ckSBVaopC3dCwqxJAisiHDI=",
+          "size": 7716929
+        },
+        {
+          "os": "freebsd",
+          "arch": "arm",
+          "filename": "terraform-provider-hpcr_1.19.1_freebsd_arm.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_freebsd_arm.zip",
+          "shasum": "44f57ba45f6bd2766e57eea7a35625a113c6cae51390c6efef20f86e799b0b38",
+          "h1": "h1:r59gdwRxfVj2GEvDkVL05roBXXJ/1v0vsRpe0G8CD6c=",
+          "size": 7298185
+        },
+        {
+          "os": "freebsd",
+          "arch": "arm64",
+          "filename": "terraform-provider-hpcr_1.19.1_freebsd_arm64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_freebsd_arm64.zip",
+          "shasum": "0a1ef480bb912a025ee8a72def393edcc684db66de4c20bac29c1d8a5701eb11",
+          "h1": "h1:5qEPYV2KElJIPoQW65KiMVWMDFxASgNU2DtnQsYQy+o=",
+          "size": 6976603
+        },
+        {
+          "os": "linux",
+          "arch": "386",
+          "filename": "terraform-provider-hpcr_1.19.1_linux_386.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_linux_386.zip",
+          "shasum": "a147b6d00745727449a3d10173974f23e631e39a1382ec2d94c4f7596ca5a814",
+          "h1": "h1:tI62rCBmmPObSUKKgLOFq91g4rBrsyKoOkVJ5K9KoFU=",
+          "size": 7366546
+        },
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "terraform-provider-hpcr_1.19.1_linux_amd64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_linux_amd64.zip",
+          "shasum": "edb2878ea357de313ac4332d32d544b547e6c482f6ee933b6314abfd2c6fadac",
+          "h1": "h1:Jdlo864AxHskOWxH8sXdY6U/hqqSEcxIppRg5XLiByA=",
+          "size": 7746080
+        },
+        {
+          "os": "linux",
+          "arch": "arm",
+          "filename": "terraform-provider-hpcr_1.19.1_linux_arm.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_linux_arm.zip",
+          "shasum": "fe1965cb717589e4cd59e8cb5b3074b2fbaf126dd363e4bbd372e08a6921a18c",
+          "h1": "h1:RYXmcZME56mKKSTx58Fph6PyFNvTRFke0dlJe39P8CM=",
+          "size": 7326537
+        },
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "filename": "terraform-provider-hpcr_1.19.1_linux_arm64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_linux_arm64.zip",
+          "shasum": "df11edc64c4a5cd2c591cffc34df6276e046035b48d6939d092dd87a5a8a40ca",
+          "h1": "h1:azJ1wFutcvHRA/IgEbXieW/7/ffiJo4f8AtOc+EHmlE=",
+          "size": 7014313
+        },
+        {
+          "os": "windows",
+          "arch": "386",
+          "filename": "terraform-provider-hpcr_1.19.1_windows_386.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_windows_386.zip",
+          "shasum": "4900945dbd5f8a32e49aabb4f1a46c24b7839567ec146628d9ae406630722771",
+          "h1": "h1:IEmjBFSRJR6ogIJ7wk3JYNQ6jN2fbL6nY3qNHlqQhTg=",
+          "size": 7708072
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "filename": "terraform-provider-hpcr_1.19.1_windows_amd64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_windows_amd64.zip",
+          "shasum": "5fac7193c7a6bfc3e88ab7eb318dd15ff13bc1269c47256a2364d23fa9b8769e",
+          "h1": "h1:fc/mGvfVydndfxDEnLB4MhMN9xvy19+t9/GSK2WOy3k=",
+          "size": 7970009
+        },
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "filename": "terraform-provider-hpcr_1.19.1_windows_arm64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.19.1/terraform-provider-hpcr_1.19.1_windows_arm64.zip",
+          "shasum": "f38a0e166c7c3e7f94ea05d9354badd5242907bad6e89b0ad0c1421fb9bd40cb",
+          "h1": "h1:FKIOkbbiggao7W+yksa8rm+aNHUrGI1CqqGLYlDD4M4=",
+          "size": 7105963
+        }
+      ],
+      "discovered": "2026-12-10T12:12:22.394339066Z"
+    },
+    {
       "version": "1.19.0",
       "protocols": [
         "5.0",
