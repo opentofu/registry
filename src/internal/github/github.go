@@ -262,8 +262,7 @@ type GHCreatePullRequest struct {
 type GHLockIssue struct {
 	LockLockable struct {
 		LockedRecord struct {
-			Locked     githubv4.Boolean
-			LockReason githubv4.LockReason
+			Locked githubv4.Boolean
 		}
 	} `graphql:"lockLockable(input: $input)"`
 }

@@ -173,6 +173,10 @@ func main() {
 			logger.Error("Failed commiting the changes", slog.Any("err", err), slog.Any("file", output.File), slog.Any("branch", branch))
 			os.Exit(1)
 		}
+		if err := gitRunner.Push("", branch, true); err != nil {
+			logger.Error("Failed pushing the changes", slog.Any("err", err), slog.Any("file", output.File), slog.Any("branch", branch))
+			os.Exit(1)
+		}
 	}
 
 	{ // PR creation
@@ -181,7 +185,7 @@ func main() {
 - **Source Issue:** #%d
 - **Created by:** [GitHub Actions Run](%s)
 
-Closes #${NUMBER}.`, output.File, output.Namespace, output.Name, output.Target, *issueNumber, *runURL)
+Closes #%d.`, output.File, output.Namespace, output.Name, output.Target, *issueNumber, *runURL, *issueNumber)
 		prNumber, err := ghClient.CreatePullRequest(ghCliOwner, ghCliRepo, branch, "main", *issueTitle, prDescription, false)
 		if err != nil {
 			logger.Error("Failed to create PR", slog.Any("err", err), slog.Any("file", output.File), slog.Any("branch", branch), slog.Any("issue_number", *issueNumber))
