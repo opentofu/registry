@@ -1,6 +1,89 @@
 {
   "versions": [
     {
+      "version": "1.1.0",
+      "protocols": [
+        "6.0"
+      ],
+      "shasums_url": "https://github.com/takos-inc/terraform-provider-edge/releases/download/v1.1.0/terraform-provider-edge_1.1.0_SHA256SUMS",
+      "shasums_signature_url": "https://github.com/takos-inc/terraform-provider-edge/releases/download/v1.1.0/terraform-provider-edge_1.1.0_SHA256SUMS.sig",
+      "targets": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "filename": "terraform-provider-edge_1.1.0_darwin_amd64.zip",
+          "download_url": "https://github.com/takos-inc/terraform-provider-edge/releases/download/v1.1.0/terraform-provider-edge_1.1.0_darwin_amd64.zip",
+          "shasum": "888e2e7358e0dc0d3cc9b934c5a0b7b69708295fd425a8aca2bfb16e5b3d2d05",
+          "h1": "h1:kt9VdbpPzf/ZrGYwCGLLHGV/W3Dj/1a+3KSrQ7lKW3Q=",
+          "size": 7019762
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "filename": "terraform-provider-edge_1.1.0_darwin_arm64.zip",
+          "download_url": "https://github.com/takos-inc/terraform-provider-edge/releases/download/v1.1.0/terraform-provider-edge_1.1.0_darwin_arm64.zip",
+          "shasum": "322c59eaae4fa4f719669e5a15157457b4a85363152f7a1ef1978c9c94fc6df3",
+          "h1": "h1:M8+zL1VKN82nZR66KlwF5HYKEZEBwJ8zbf/7korhWQk=",
+          "size": 6519430
+        },
+        {
+          "os": "freebsd",
+          "arch": "amd64",
+          "filename": "terraform-provider-edge_1.1.0_freebsd_amd64.zip",
+          "download_url": "https://github.com/takos-inc/terraform-provider-edge/releases/download/v1.1.0/terraform-provider-edge_1.1.0_freebsd_amd64.zip",
+          "shasum": "3a48911b0e262aaf9be696766d916e6f60cd9fc38cc0b268a34f1bbf61095d43",
+          "h1": "h1:nviCZsCJfC2jRTuxd0HmjnmW2K06fhxglSRO53aqH2Q=",
+          "size": 6824616
+        },
+        {
+          "os": "freebsd",
+          "arch": "arm64",
+          "filename": "terraform-provider-edge_1.1.0_freebsd_arm64.zip",
+          "download_url": "https://github.com/takos-inc/terraform-provider-edge/releases/download/v1.1.0/terraform-provider-edge_1.1.0_freebsd_arm64.zip",
+          "shasum": "c64a82533a046dffbced1f031f7426cf77fa38539d6dc317126b8ef0fb6d22a3",
+          "h1": "h1:G8m5bWbFe47+ecSJYcd7bzPEhP7l+Cl4yfdw1RTDyOI=",
+          "size": 6183632
+        },
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "terraform-provider-edge_1.1.0_linux_amd64.zip",
+          "download_url": "https://github.com/takos-inc/terraform-provider-edge/releases/download/v1.1.0/terraform-provider-edge_1.1.0_linux_amd64.zip",
+          "shasum": "03d6555d39660ed314dd333700d932bd63f9cbe503b3d8f4d8e2ac4965a02a51",
+          "h1": "h1:AK+ELj819fdTjZd3wQKf0LpPoi2+OesuqYVag4cykzM=",
+          "size": 6845761
+        },
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "filename": "terraform-provider-edge_1.1.0_linux_arm64.zip",
+          "download_url": "https://github.com/takos-inc/terraform-provider-edge/releases/download/v1.1.0/terraform-provider-edge_1.1.0_linux_arm64.zip",
+          "shasum": "d4168aad2262451a7c9be43262e877d2ece7f10ad461c6a13c0ae8ac3cfa88d5",
+          "h1": "h1:mzvmLxtSK8MiA6PTQTp7pEMEhQkadRG+EYnYEXUgQ0A=",
+          "size": 6206424
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "filename": "terraform-provider-edge_1.1.0_windows_amd64.zip",
+          "download_url": "https://github.com/takos-inc/terraform-provider-edge/releases/download/v1.1.0/terraform-provider-edge_1.1.0_windows_amd64.zip",
+          "shasum": "7b941644db0cc1d7aeb0717634b203a2ac5ab7c1b71ed9268708d6671ef4232d",
+          "h1": "h1:/yMMiRReDrM0QALJI9VHpf7bj5Q/bmKeF2zmYm8g5LU=",
+          "size": 7052956
+        },
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "filename": "terraform-provider-edge_1.1.0_windows_arm64.zip",
+          "download_url": "https://github.com/takos-inc/terraform-provider-edge/releases/download/v1.1.0/terraform-provider-edge_1.1.0_windows_arm64.zip",
+          "shasum": "9ab043aabd0b627427fefe4e8afe4bcc6cf66c7b8ab38b814c7096ff4a6609c1",
+          "h1": "h1:OjhW4isbjBjrni+lGzeQDU+sme1i71ffldaS8RIHXwU=",
+          "size": 6288832
+        }
+      ],
+      "discovered": "2026-12-14T00:57:52.877294581Z"
+    },
+    {
       "version": "1.0.1",
       "protocols": [
         "6.0"
@@ -165,13 +248,6 @@
         }
       ],
       "discovered": "2026-12-07T12:40:29.735017948Z"
-    }
-  ],
-  "versions_errors": [
-    {
-      "version": "1.1.0",
-      "message": "checksums not found in release",
-      "utc_time": "2026-12-14T00:22:53.847754256Z"
     }
   ]
 }
