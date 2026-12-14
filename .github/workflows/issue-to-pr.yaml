@@ -25,16 +25,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-          NUMBER: ${{ github.event.issue.number }}
-          URL: ${{ github.event.issue.url }}
-          TITLE: ${{ github.event.issue.title }}
-          BODY: ${{ github.event.issue.body }}
-          REPO_OWNER: ${{ github.event.repository.owner.login }}
-          REPO_NAME: ${{ github.event.repository.name }}
         working-directory: ./src
         run: |
-          go run ./cmd/add-provider -repo-name "${REPO_NAME}" -repo-owner "${REPO_OWNER}" -issue-body "${BODY}" -issue-number ${NUMBER} -issue-title "${TITLE}" -run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          go run ./cmd/add-provider -repo-name "${{ github.event.repository.name }}" -repo-owner "${{ github.event.repository.owner.login }}" -issue-body "${{ github.event.issue.body }}" -issue-number ${{ github.event.issue.number }} -issue-title "${{ github.event.issue.title }}" -run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
   submit-module:
     if: contains(github.event.issue.labels.*.name, 'module') && contains(github.event.issue.labels.*.name, 'submission')
     runs-on: ubuntu-latest
@@ -55,16 +48,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-          NUMBER: ${{ github.event.issue.number }}
-          URL: ${{ github.event.issue.url }}
-          TITLE: ${{ github.event.issue.title }}
-          BODY: ${{ github.event.issue.body }}
-          REPO_OWNER: ${{ github.event.repository.owner.login }}
-          REPO_NAME: ${{ github.event.repository.name }}
         working-directory: ./src
         run: |
-          go run ./cmd/add-module -repo-name "${REPO_NAME}" -repo-owner "${REPO_OWNER}" -issue-body "${BODY}" -issue-number ${NUMBER} -issue-title "${TITLE}" -run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          go run ./cmd/add-module -repo-name "${{ github.event.repository.name }}" -repo-owner "${{ github.event.repository.owner.login }}" -issue-body "${{ github.event.issue.body }}" -issue-number ${{ github.event.issue.number }} -issue-title "${{ github.event.issue.title }}" -run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
   submit-provider-key:
     if: contains(github.event.issue.labels.*.name, 'provider-key') && contains(github.event.issue.labels.*.name, 'submission')
     runs-on: ubuntu-latest
@@ -85,12 +71,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-          GH_USER: ${{ github.event.issue.user.login }}
-          NUMBER: ${{ github.event.issue.number }}
-          URL: ${{ github.event.issue.url }}
-          TITLE: ${{ github.event.issue.title }}
-          BODY: ${{ github.event.issue.body }}
         working-directory: ./src
         run: |
-          ../.github/scripts/submit-provider-key.sh
+          go run ./cmd/add-gpg-key -repo-name "${{ github.event.repository.name }}" -repo-owner "${{ github.event.repository.owner.login }}" -issue-user "${{ github.event.issue.user.login }}" -issue-body "${{ github.event.issue.body }}" -issue-number ${{ github.event.issue.number }} -issue-title "${{ github.event.issue.title }}" -run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

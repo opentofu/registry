@@ -134,7 +134,7 @@ func main() {
 
 	addIssueComment := func(comment string) {
 		if gherr := ghClient.AddIssueComment(*repoOwner, *repoName, comment, *issueNumber); gherr != nil {
-			logger.Error("Adding issue comment failed", slog.Any("err", err))
+			logger.Error("Adding issue comment failed", slog.Any("err", gherr))
 		}
 	}
 	// if there is an issue with the provider metadata or with the submission, exit early
@@ -240,7 +240,7 @@ func extractRepository(issueBody string) (string, error) {
 	}
 	_, after, ok := strings.Cut(issueBody, "### Provider Repository")
 	if !ok {
-		return "", fmt.Errorf("No module information marker found")
+		return "", fmt.Errorf("No provider information marker found")
 	}
 	repository := after
 	repository = strings.TrimSpace(repository)
