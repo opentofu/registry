@@ -134,7 +134,7 @@ func main() {
 
 	addIssueComment := func(comment string) {
 		if gherr := ghClient.AddIssueComment(*repoOwner, *repoName, comment, *issueNumber); gherr != nil {
-			logger.Error("Adding issue comment failed", slog.Any("err", err))
+			logger.Error("Adding issue comment failed", slog.Any("err", gherr))
 		}
 	}
 	// if there is an issue with the module metadata or with the submission, exit early
