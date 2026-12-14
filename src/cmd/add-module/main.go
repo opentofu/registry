@@ -160,7 +160,7 @@ func main() {
 			addIssueComment(fmt.Sprintf("Failed validation: A branch already exists for this module %s", branch))
 			os.Exit(1)
 		}
-		logger.Error("Adding updated files", slog.Any("file", output.File))
+		logger.Info("Adding updated files", slog.Any("file", output.File))
 		if err := gitRunner.Add(output.File); err != nil {
 			logger.Error("Adding updated files failed", slog.Any("err", err), slog.Any("file", output.File))
 			os.Exit(1)
