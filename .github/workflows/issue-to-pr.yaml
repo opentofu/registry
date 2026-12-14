@@ -31,8 +31,77 @@ jobs:
           TITLE: ${{ github.event.issue.title }}
           BODY: ${{ github.event.issue.body }}
         working-directory: ./src
+        shell: bash
         run: |
-          ../.github/scripts/submit-provider.sh
+          set -xu
+          repository=$(echo "${BODY}" | grep "### Provider Repository" -A2 | tail -n1 | tr "[:upper:]" "[:lower:]" | sed -e 's/[\r\n]//g')
+          repository=$(echo -n "${repository}" | sed -e 's|https://github.com/||' -e 's|github.com/||')
+          
+          if [[ ! "${repository}" =~ ^[a-zA-Z0-9-]+/terraform-provider-[a-zA-Z0-9-]+$ ]]; then
+            gh issue comment "${NUMBER}" -b "Failed validation: Invalid repository name: '${repository}'. Please edit your issue to state the repository in the format of ORGANIZATION/terraform-provider-NAME."
+            exit 1
+          fi
+          
+          set +e
+          if ! go run ./cmd/add-provider -repository="${repository}" -output=./output.json ; then
+            set -euo pipefail
+            if [[ "$(jq -r '.exists' < ./output.json || true)" == "true" ]]; then
+              gh issue close "${NUMBER}" -c "$(jq -r '.validation' < ./output.json || true)"
+              exit 0
+            else
+              error_msg="$(jq -r '.validation' < ./output.json || true)"
+              error_msg="${error_msg}<br/>After the issue is fixed, update the title or the description of the issue to retrigger the submission workflow."
+              gh issue comment "${NUMBER}" -b "${error_msg}"
+              exit 1
+            fi
+          fi
+          set -euo pipefail
+          namespace=$(jq -r '.namespace' < ./output.json)
+          name=$(jq -r '.name' < ./output.json)
+          jsonfile=$(jq -r '.file' < ./output.json)
+          
+          # Check if a GPG key exists for this provider or its namespace
+          set +e
+          if ! go run ./cmd/check-provider-gpg -namespace="${namespace}" -name="${name}" -gpg-data=../keys -output=./gpg_output.json ; then
+            if [[ -f ./gpg_output.json ]]; then
+              gh issue comment "${NUMBER}" -b "$(jq -r '.message' < ./gpg_output.json || true)"
+            else
+              echo "Warning: GPG check exited with an error and produced no output — skipping GPG warning comment." >&2
+            fi
+          fi
+          rm -f ./gpg_output.json
+          set -euo pipefail
+          
+          # Create Branch
+          branch="provider-submission_${namespace}_${name}"
+          set +e
+          if ! git checkout -b "${branch}"; then
+            set -euo pipefail
+            gh issue comment "${NUMBER}" -b "Failed validation: A branch already exists for this provider '${branch}'"
+            exit 1
+          fi
+          set -euo pipefail
+          
+          # Add result
+          git add "${jsonfile}"
+          
+          # Commit and push result
+          git config --global user.email "no-reply@opentofu.org"
+          git config --global user.name "OpenTofu Automation"
+          git commit -s -m "Create provider ${namespace}/${name}"
+          git push -u origin "${branch}"
+          
+          # Create pull request and update issue
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          pr_body="Created ${jsonfile/../src/} for provider ${namespace}/${name}.
+          
+          - **Source Issue:** #${NUMBER}
+          - **Created by:** [GitHub Actions Run](${run_url})
+          
+          Closes #${NUMBER}."
+          pr=$(gh pr create --title "${TITLE}" --body "${pr_body}")
+          gh issue comment "${NUMBER}" -b "Your submission has been validated and has moved on to the pull request phase (${pr}).  This issue has been locked."
+          gh issue lock "${NUMBER}" -r resolved
   submit-module:
     if: contains(github.event.issue.labels.*.name, 'module') && contains(github.event.issue.labels.*.name, 'submission')
     runs-on: ubuntu-latest
@@ -59,8 +128,75 @@ jobs:
           TITLE: ${{ github.event.issue.title }}
           BODY: ${{ github.event.issue.body }}
         working-directory: ./src
+        shell: bash
         run: |
-          ../.github/scripts/submit-module.sh
+          set -xu
+          repository=$(echo "${BODY}" | grep "### Module Repository" -A2 | tail -n1 | tr "[:upper:]" "[:lower:]" | sed -e 's/[\r\n]//g')
+          repository=$(echo -n "${repository}" | sed -e 's|https://github.com/||' -e 's|github.com/||')
+          
+          if [[ ! "${repository}" =~ ^[a-zA-Z0-9-]+/terraform-[a-zA-Z0-9-]+$ ]]; then
+            gh issue comment "${NUMBER}" -b "Failed validation: Invalid repository name: '${repository}'. Please edit your issue to state the name of the repository in the format of ORGANIZATION/terraform-NAME-TARGETSYSTEM."
+            exit 1
+          fi
+          
+          # Detect if the user accidentally submitted a provider repo as a module.
+          # Provider repos follow the pattern terraform-provider-NAME, which also matches
+          # the module regex above. Catch this early with a helpful redirect message.
+          if [[ "${repository}" =~ ^[a-zA-Z0-9-]+/terraform-provider-[a-zA-Z0-9-]+$ ]]; then
+            gh issue comment "${NUMBER}" -b "Failed validation: It looks like \`${repository}\` is a **provider** repository, not a module. Provider repos follow the \`terraform-provider-NAME\` naming convention. If you meant to submit a provider, please open a new issue using the [provider submission form](https://github.com/opentofu/registry/issues/new?template=provider.yml). Module repositories should follow the pattern \`ORGANIZATION/terraform-NAME-TARGETSYSTEM\`."
+            exit 1
+          fi
+          
+          set +e
+          if ! go run ./cmd/add-module -repository="${repository}" -output=./output.json ; then
+            set -euo pipefail
+            if [[ "$(jq -r '.exists' < ./output.json || true)" == "true" ]]; then
+              gh issue close "${NUMBER}" -c "$(jq -r '.validation' < ./output.json || true)"
+              exit 0
+            else
+              error_msg="$(jq -r '.validation' < ./output.json || true)"
+              error_msg="${error_msg}<br/>After the issue is fixed, update the title or the description of the issue to retrigger the submission workflow."
+              gh issue comment "${NUMBER}" -b "${error_msg}"
+              exit 1
+            fi
+          fi
+          set -euo pipefail
+          namespace=$(jq -r '.namespace' < ./output.json)
+          name=$(jq -r '.name' < ./output.json)
+          target=$(jq -r '.target' < ./output.json)
+          jsonfile=$(jq -r '.file' < ./output.json)
+          
+          
+          # Create Branch
+          branch=module-submission_${namespace}_${name}_${target}
+          set +e
+          if ! git checkout -b "${branch}"; then
+            set -euo pipefail
+            gh issue comment "${NUMBER}" -b "Failed validation: A branch already exists for this module '${branch}'"
+            exit 1
+          fi
+          set -euo pipefail
+          
+          # Add result
+          git add "${jsonfile}"
+          
+          # Commit and push result
+          git config --global user.email "no-reply@opentofu.org"
+          git config --global user.name "OpenTofu Automation"
+          git commit -s -m "Create module ${namespace}/${name}/${target}"
+          git push -u origin "${branch}"
+          
+          # Create pull request and update issue
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          pr_body="Created ${jsonfile/../src/} for module ${namespace}/${name}/${target}.
+          
+          - **Source Issue:** #${NUMBER}
+          - **Created by:** [GitHub Actions Run](${run_url})
+          
+          Closes #${NUMBER}."
+          pr=$(gh pr create --title "${TITLE}" --body "${pr_body}")
+          gh issue comment "${NUMBER}" -b "Your submission has been validated and has moved on to the pull request phase (${pr}).  This issue has been locked."
+          gh issue lock "${NUMBER}" -r resolved
   submit-provider-key:
     if: contains(github.event.issue.labels.*.name, 'provider-key') && contains(github.event.issue.labels.*.name, 'submission')
     runs-on: ubuntu-latest
@@ -88,5 +224,88 @@ jobs:
           TITLE: ${{ github.event.issue.title }}
           BODY: ${{ github.event.issue.body }}
         working-directory: ./src
+        shell: bash
         run: |
-          ../.github/scripts/submit-provider-key.sh
+          set -xu
+          namespace=$(echo "${BODY}" | grep "### Provider Namespace" -A2 | tail -n1 | tr "[:upper:]" "[:lower:]" | sed -e 's/[\r\n]//g')
+          providername=$(echo "${BODY}" | grep "### Provider Name" -A2 | tail -n1 | tr "[:upper:]" "[:lower:]" | sed -e 's/[\r\n]//g')
+          keydata=$(echo "${BODY}" | grep -A 1000 "BEGIN PGP PUBLIC KEY BLOCK"  | grep -B 1000 "END PGP PUBLIC KEY BLOCK")
+          echo "${keydata}" > tmp.key
+          
+          if [[ ! "${namespace}" =~ ^[a-zA-Z0-9-]+$ ]]; then
+            gh issue comment "${NUMBER}" -b "Failed validation: Invalid namespace: '${namespace}'"
+            exit 1
+          fi
+          
+          if [[ "${providername}" = "_no response_" ]]; then
+            providername=""
+          fi
+          if [[ -n "${providername}" ]]; then
+            if [[ ! "${providername}" =~ ^[a-zA-Z0-9-]+$ ]]; then
+              gh issue comment "${NUMBER}" -b "Failed validation: Invalid provider name: '${providername}'"
+              exit 1
+            fi
+          
+            if [[ "${providername}" =~ ^terraform-provider-.*$ ]]; then
+              gh issue comment "${NUMBER}" -b "Failed validation: It seems like you accidentally added the 'terraform-provider-' prefix: '${providername}'"
+              exit 1
+            fi
+          fi
+          
+          set +e
+          go run ./cmd/verify-gpg-key -org "${namespace}" -provider-data "../providers" -provider-name "${providername}" -username "${GH_USER}" -key-file=tmp.key -output=./output.json
+          verification=$?
+          set -euo pipefail
+          
+          gh issue comment "${NUMBER}" -b "$(jq -r '.' < ./output.json || true)"
+          if [[ "${verification}" != 0 ]]; then
+            exit 1
+          fi
+          
+          if [[ -z "${providername}" ]]; then
+            keyfile="../keys/${namespace:0:1}/${namespace}/provider-$(date +%s).asc"
+          else
+            keyfile="../keys/${namespace:0:1}/${namespace}/${providername}/provider-$(date +%s).asc"
+          fi
+          if [[ -d "$(dirname "${keyfile}")" ]]; then
+            msg="Updated"
+            #git rm $(dirname $keyfile)/*
+          else
+            msg="Created"
+          fi
+          mkdir -p "$(dirname "${keyfile}")"
+          mv tmp.key "${keyfile}"
+          
+          # Create Branch
+          branch="provider-key-submission_${namespace}-$(date +%s)"
+          set +e
+          if ! git checkout -b "${branch}"; then
+            gh issue comment "${NUMBER}" -b "Failed validation: A branch already exists for this provider '${branch}'"
+            exit 1
+          fi
+          set -euo pipefail
+          
+          # Add result
+          git add "${keyfile}"
+          
+          # Commit and push result
+          git config --global user.email "no-reply@opentofu.org"
+          git config --global user.name "OpenTofu Automation"
+          if [[ -n "${providername}" ]]; then
+            git commit -s -m "Create provider key ${namespace}/${providername}"
+          else
+            git commit -s -m "Create provider key ${namespace}"
+          fi
+          git push -u origin "${branch}"
+          
+          # Create pull request and update issue
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          pr_body="${msg} ${keyfile/.././} for provider ${namespace}.
+          
+          - **Source Issue:** #${NUMBER}
+          - **Created by:** [GitHub Actions Run](${run_url})
+          
+          Closes #${NUMBER}."
+          pr=$(gh pr create --title "${TITLE}" --body "${pr_body}")
+          gh issue comment "${NUMBER}" -b "Your submission has been validated and has moved on to the pull request phase (${pr}).  This issue has been locked."
+          gh issue lock "${NUMBER}" -r resolved

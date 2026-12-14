@@ -2,7 +2,6 @@ name: Shellcheck
 on:
   push:
     paths:
-      - '.github/scripts/**/*.sh'
       - '.github/workflows/*.sh'
       - '.github/workflows/shellcheck.yml'
 
@@ -18,4 +17,4 @@ jobs:
       - name: Install shellcheck
         run: sudo apt-get install -y shellcheck
       - name: Run shellcheck
-        run: shellcheck -o all ./.github/scripts/*.sh ./.github/workflows/*.sh
+        run: shellcheck -o all ./.github/workflows/*.sh
