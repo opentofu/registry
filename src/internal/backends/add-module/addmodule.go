@@ -13,6 +13,7 @@ import (
 )
 
 type Output struct {
+	Repository string
 	File       string
 	Namespace  string
 	Name       string
@@ -53,6 +54,7 @@ func (mfg *ModuleFileGenerator) Run(repositoryCb func() (string, error), moduleD
 		if err != nil {
 			return err
 		}
+		res.Repository = repository
 
 		// Lower case input
 		re := regexp.MustCompile("(?P<Namespace>[a-zA-Z0-9-]+)/terraform-(?P<Target>[a-zA-Z0-9]*)-(?P<Name>[a-zA-Z0-9-]*)")

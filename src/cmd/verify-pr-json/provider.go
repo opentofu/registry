@@ -1,0 +1,76 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"fmt"
+	"log/slog"
+	"os"
+	"path/filepath"
+	"strings"
+
+	addprovider "github.com/opentofu/registry-stable/internal/backends/add-provider"
+	"github.com/opentofu/registry-stable/internal/github"
+)
+
+func processProviders(ctx context.Context, logger *slog.Logger, ghClient github.Client, providerFiles []string, outputCollector *bytes.Buffer) {
+	if len(providerFiles) == 0 {
+		return
+	}
+	logger.With("providers", providerFiles).Info("Provider changes detected")
+	providerGenerator, err := addprovider.New(logger, ghClient)
+	if err != nil {
+		logger.With("error", err).Error("failed to initialise the provider generator")
+		return
+	}
+	for _, providerFile := range providerFiles {
+		logger := logger.With("provider_file", providerFile)
+		tmp, err := os.MkdirTemp("", "provider*")
+		if err != nil {
+			logger.With("error", err).Error("Failed to create temporary dir for provider")
+			continue
+		}
+		output, err := providerGenerator.Run(providerFileToRepositoryFunc(providerFile), tmp)
+		if err != nil {
+			logger.With("error", err).Error("Failed to generate provider JSON metadata")
+			outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nFailed to regenerate JSON from source repository.\n", output.Repository))
+			continue
+		}
+		logger = logger.With("repository", output.Repository)
+		generatedFile := filepath.Join(tmp, strings.ToLower(output.Namespace[0:1]), output.Namespace, output.Name+".json")
+		if _, err := os.Stat(generatedFile); err != nil {
+			if os.IsNotExist(err) {
+				logger.With("error", err).Error("Regeneration produced no output file")
+				outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nRegeneration produced no output file.\n", output.Repository))
+				continue
+			}
+			logger.With("error", err).Error("Error checking the generated file existence")
+			outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nError checking the generated file existence.\n", output.Repository))
+			continue
+		}
+		diffOutput, err := diff(ctx, filepath.Join("../", providerFile), generatedFile)
+		if err != nil {
+			logger.With("error", err).With("original_file", providerFile).With("generated_file", generatedFile).Error("Failed to diff files")
+			outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nFailed to diff provider files", output.Repository))
+			continue
+		}
+		if diffOutput := strings.TrimSpace(diffOutput); diffOutput != "" {
+			outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nJSON does not match regenerated output:\n```diff\n%s\n```\n", output.Repository, diffOutput))
+			continue
+		}
+		logger.Info(fmt.Sprintf("PASS: Provider %s JSON matches regenerated output.", output.Repository))
+	}
+}
+
+// Path format: providers/{first_char}/{namespace}/{name}.json
+func providerFileToRepositoryFunc(providerFile string) func() (string, error) {
+	return func() (string, error) {
+		parts := strings.Split(providerFile, "/")
+		if len(parts) < 2 {
+			return "", fmt.Errorf("The given file %q cannot be used to extract provider repository information", providerFile)
+		}
+		name := strings.ToLower(strings.ReplaceAll(parts[len(parts)-1], ".json", ""))
+		namespace := strings.ToLower(parts[len(parts)-2])
+		return fmt.Sprintf("%s/terraform-provider-%s", namespace, name), nil
+	}
+}

@@ -59,21 +59,6 @@ func (c Client) FetchPublishedReleases(owner string, repoName string) (releases 
 	return releases, nil
 }
 
-func (c Client) fetchIssueID(owner, repo string, number int) (githubv4.ID, error) {
-	var q GHIssue
-	variables := map[string]any{
-		"owner":       githubv4.String(owner),
-		"repo":        githubv4.String(repo),
-		"issueNumber": githubv4.Int(number),
-	}
-
-	if err := c.ghClient.Query(c.ctx, &q, variables); err != nil {
-		return nil, err
-	}
-
-	return q.Repository.Issue.ID, nil
-}
-
 func (c Client) AddIssueComment(owner, repo, comment string, issueNumber int) error {
 	issueID, err := c.fetchIssueID(owner, repo, issueNumber)
 	if err != nil {
@@ -82,6 +67,20 @@ func (c Client) AddIssueComment(owner, repo, comment string, issueNumber int) er
 	var m GHIssueComment
 	input := githubv4.AddCommentInput{
 		SubjectID: issueID,
+		Body:      githubv4.String(comment),
+	}
+
+	return c.ghClient.Mutate(c.ctx, &m, input, nil)
+}
+
+func (c Client) AddPullRequestComment(owner, repo, comment string, prNumber int) error {
+	prID, err := c.fetchPullRequestID(owner, repo, prNumber)
+	if err != nil {
+		return err
+	}
+	var m GHIssueComment
+	input := githubv4.AddCommentInput{
+		SubjectID: prID,
 		Body:      githubv4.String(comment),
 	}
 
@@ -162,6 +161,62 @@ func (c Client) LockIssue(owner, repo string, issueNumber int) error {
 	return c.ghClient.Mutate(c.ctx, &m, input, nil)
 }
 
+func (c Client) PRChangedFiles(owner, repo string, prNumber int) ([]string, error) {
+	var files []string
+	var cursor *githubv4.String
+	for {
+		var q GHPullRequestFiles
+		variables := map[string]any{
+			"owner":    githubv4.String(owner),
+			"repo":     githubv4.String(repo),
+			"prNumber": githubv4.Int(prNumber),
+			"after":    cursor,
+		}
+		if err := c.ghClient.Query(c.ctx, &q, variables); err != nil {
+			return nil, err
+		}
+		for _, n := range q.Repository.PullRequest.Files.Nodes {
+			files = append(files, string(n.Path))
+		}
+		if !q.Repository.PullRequest.Files.PageInfo.HasNextPage {
+			break
+		}
+		cursor = &q.Repository.PullRequest.Files.PageInfo.EndCursor
+	}
+
+	return files, nil
+}
+
+func (c Client) fetchIssueID(owner, repo string, number int) (githubv4.ID, error) {
+	var q GHIssue
+	variables := map[string]any{
+		"owner":       githubv4.String(owner),
+		"repo":        githubv4.String(repo),
+		"issueNumber": githubv4.Int(number),
+	}
+
+	if err := c.ghClient.Query(c.ctx, &q, variables); err != nil {
+		return nil, err
+	}
+
+	return q.Repository.Issue.ID, nil
+}
+
+func (c Client) fetchPullRequestID(owner, repo string, prNumber int) (githubv4.ID, error) {
+	var q GHPullRequest
+	variables := map[string]any{
+		"owner":    githubv4.String(owner),
+		"repo":     githubv4.String(repo),
+		"prNumber": githubv4.Int(prNumber),
+	}
+
+	if err := c.ghClient.Query(c.ctx, &q, variables); err != nil {
+		return nil, err
+	}
+
+	return q.Repository.PullRequest.ID, nil
+}
+
 func convertReason(reason CloseIssueReason) (githubv4.IssueClosedStateReason, error) {
 	switch reason {
 	case CloseIssueReasonCompleted:
@@ -210,6 +265,7 @@ type GHRepository struct {
 		} `graphql:"releases(first: $perPage, orderBy: {field: CREATED_AT, direction: DESC}, after: $endCursor)"`
 	} `graphql:"repository(owner: $owner, name: $name)"`
 }
+
 type GHRepositoryID struct {
 	Repository struct {
 		ID githubv4.ID
@@ -265,4 +321,30 @@ type GHLockIssue struct {
 			Locked githubv4.Boolean
 		}
 	} `graphql:"lockLockable(input: $input)"`
+}
+
+type GHPullRequestFiles struct {
+	Repository struct {
+		PullRequest struct {
+			Files struct {
+				PageInfo struct {
+					EndCursor   githubv4.String
+					HasNextPage githubv4.Boolean
+				}
+				Nodes []struct {
+					Path      githubv4.String
+					Additions githubv4.Int
+					Deletions githubv4.Int
+				}
+			} `graphql:"files(first: 100, after: $after)"`
+		} `graphql:"pullRequest(number: $prNumber)"`
+	} `graphql:"repository(owner: $owner, name: $repo)"`
+}
+
+type GHPullRequest struct {
+	Repository struct {
+		PullRequest struct {
+			ID githubv4.ID
+		} `graphql:"pullRequest(number: $prNumber)"`
+	} `graphql:"repository(owner: $owner, name: $repo)"`
 }

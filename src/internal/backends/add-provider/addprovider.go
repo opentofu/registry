@@ -13,6 +13,7 @@ import (
 )
 
 type Output struct {
+	Repository string
 	File       string
 	Namespace  string
 	Name       string
@@ -51,6 +52,7 @@ func (pfg *ProviderFileGenerator) Run(repositoryCb func() (string, error), provi
 		if err != nil {
 			return err
 		}
+		res.Repository = repository
 		// Lower case input
 		re := regexp.MustCompile("(?P<Namespace>[a-zA-Z0-9-]+)/terraform-provider-(?P<Name>[a-zA-Z0-9-]*)")
 		match := re.FindStringSubmatch(strings.ToLower(repository))
