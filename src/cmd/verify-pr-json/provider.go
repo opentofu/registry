@@ -24,41 +24,50 @@ func processProviders(ctx context.Context, logger *slog.Logger, ghClient github.
 		return
 	}
 	for _, providerFile := range providerFiles {
-		logger := logger.With("provider_file", providerFile)
-		tmp, err := os.MkdirTemp("", "provider*")
-		if err != nil {
-			logger.With("error", err).Error("Failed to create temporary dir for provider")
-			continue
-		}
-		output, err := providerGenerator.Run(providerFileToRepositoryFunc(providerFile), tmp)
-		if err != nil {
-			logger.With("error", err).Error("Failed to generate provider JSON metadata")
-			outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nFailed to regenerate JSON from source repository.\n", output.Repository))
-			continue
-		}
-		logger = logger.With("repository", output.Repository)
-		generatedFile := filepath.Join(tmp, strings.ToLower(output.Namespace[0:1]), output.Namespace, output.Name+".json")
-		if _, err := os.Stat(generatedFile); err != nil {
-			if os.IsNotExist(err) {
-				logger.With("error", err).Error("Regeneration produced no output file")
-				outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nRegeneration produced no output file.\n", output.Repository))
-				continue
+		func() {
+			fmt.Printf("::group::Verifying provider %s\n", providerFile) // github logs grouping
+			defer func() {
+				fmt.Println("::endgroup::")
+			}()
+			logger := logger.With("provider_file", providerFile)
+			logger.Info("Verifying provider")
+			tmp, err := os.MkdirTemp("", "provider*")
+			if err != nil {
+				logger.With("error", err).Error("Failed to create temporary dir for provider")
+				return
 			}
-			logger.With("error", err).Error("Error checking the generated file existence")
-			outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nError checking the generated file existence.\n", output.Repository))
-			continue
-		}
-		diffOutput, err := diff(ctx, filepath.Join("../", providerFile), generatedFile)
-		if err != nil {
-			logger.With("error", err).With("original_file", providerFile).With("generated_file", generatedFile).Error("Failed to diff files")
-			outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nFailed to diff provider files", output.Repository))
-			continue
-		}
-		if diffOutput := strings.TrimSpace(diffOutput); diffOutput != "" {
-			outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nJSON does not match regenerated output:\n```diff\n%s\n```\n", output.Repository, diffOutput))
-			continue
-		}
-		logger.Info(fmt.Sprintf("PASS: Provider %s JSON matches regenerated output.", output.Repository))
+			logger.Info("Regenerating provider metadata")
+			output, err := providerGenerator.Run(providerFileToRepositoryFunc(providerFile), tmp)
+			if err != nil {
+				logger.With("error", err).Error("Failed to generate provider JSON metadata")
+				outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nFailed to regenerate JSON from source repository.\n", output.Repository))
+				return
+			}
+			logger = logger.With("repository", output.Repository)
+			generatedFile := filepath.Join(tmp, strings.ToLower(output.Namespace[0:1]), output.Namespace, output.Name+".json")
+			if _, err := os.Stat(generatedFile); err != nil {
+				if os.IsNotExist(err) {
+					logger.With("error", err).Error("Regeneration produced no output file")
+					outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nRegeneration produced no output file.\n", output.Repository))
+					return
+				}
+				logger.With("error", err).Error("Error checking the generated file existence")
+				outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nError checking the generated file existence.\n", output.Repository))
+				return
+			}
+			diffOutput, err := diff(ctx, filepath.Join("../", providerFile), generatedFile)
+			if err != nil {
+				logger.With("error", err).With("original_file", providerFile).With("generated_file", generatedFile).Error("Failed to diff files")
+				outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nFailed to diff provider files", output.Repository))
+				return
+			}
+			if diffOutput := strings.TrimSpace(diffOutput); diffOutput != "" {
+				logger.With("error", err).With("original_file", providerFile).With("generated_file", generatedFile).Error("JSON does not match regenerated output. PR may contain tampered data.")
+				outputCollector.WriteString(fmt.Sprintf("### Provider `%s`\nJSON does not match regenerated output:\n```diff\n%s\n```\n", output.Repository, diffOutput))
+				return
+			}
+			logger.Info("PASS: Provider JSON matches regenerated output.")
+		}()
 	}
 }
 

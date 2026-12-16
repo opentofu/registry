@@ -48,6 +48,7 @@ func main() {
 		}
 		os.Exit(1)
 	}
+	logger.Info("All provider and module JSON files verified successfully.")
 	os.Exit(0)
 }
 
