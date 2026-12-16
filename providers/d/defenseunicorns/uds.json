@@ -1,6 +1,71 @@
 {
   "versions": [
     {
+      "version": "0.10.0",
+      "protocols": [
+        "6.0"
+      ],
+      "shasums_url": "https://github.com/defenseunicorns/terraform-provider-uds/releases/download/v0.10.0/terraform-provider-uds_0.10.0_SHA256SUMS",
+      "shasums_signature_url": "https://github.com/defenseunicorns/terraform-provider-uds/releases/download/v0.10.0/terraform-provider-uds_0.10.0_SHA256SUMS.sig",
+      "targets": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "filename": "terraform-provider-uds_0.10.0_darwin_amd64.zip",
+          "download_url": "https://github.com/defenseunicorns/terraform-provider-uds/releases/download/v0.10.0/terraform-provider-uds_0.10.0_darwin_amd64.zip",
+          "shasum": "953ec6c2a7e3a68b62587f0cc0c0c2554ff5168f215597b4c69a9d5d5658bc19",
+          "h1": "h1:0LIZfU7E11Y3MrzTHwy1wh39BZx/6prhc85mwqha9m8=",
+          "size": 58516993
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "filename": "terraform-provider-uds_0.10.0_darwin_arm64.zip",
+          "download_url": "https://github.com/defenseunicorns/terraform-provider-uds/releases/download/v0.10.0/terraform-provider-uds_0.10.0_darwin_arm64.zip",
+          "shasum": "0d2d116d220384e0e7d8684874481523c1c24051c67a03641992eac4f17f0479",
+          "h1": "h1:u24/0/1FRPWGPM2b/8NLY0hlBYEkEB2G8AvorPVEY7c=",
+          "size": 54190529
+        },
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "terraform-provider-uds_0.10.0_linux_amd64.zip",
+          "download_url": "https://github.com/defenseunicorns/terraform-provider-uds/releases/download/v0.10.0/terraform-provider-uds_0.10.0_linux_amd64.zip",
+          "shasum": "04cc056c0dfee3e3c3d18a81167c4353cb36ea8beb12eb536d1b8b87000e3e55",
+          "h1": "h1:vechH7rYQsj+b4GmmEwTjNFSLCMrXFzxfd0p8HPumQo=",
+          "size": 57347373
+        },
+        {
+          "os": "linux",
+          "arch": "arm",
+          "filename": "terraform-provider-uds_0.10.0_linux_arm.zip",
+          "download_url": "https://github.com/defenseunicorns/terraform-provider-uds/releases/download/v0.10.0/terraform-provider-uds_0.10.0_linux_arm.zip",
+          "shasum": "e2717f79dd1f130721b89492761e7bfc9cf2bf0e1b4a96fa4afbcfb71ad5d697",
+          "h1": "h1:XiiBOBontpaCqMDZbA3OtLar72yEk8MnLxBul3yA8J4=",
+          "size": 53526216
+        },
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "filename": "terraform-provider-uds_0.10.0_linux_arm64.zip",
+          "download_url": "https://github.com/defenseunicorns/terraform-provider-uds/releases/download/v0.10.0/terraform-provider-uds_0.10.0_linux_arm64.zip",
+          "shasum": "a4ad17293b8ce1d3e3c5418f5ca206d694964c9ce785a530e1d7b87421a4fae5",
+          "h1": "h1:Rnbow7liVGLKoxcl+FokayBwSbu764KT9wj110UEOoU=",
+          "size": 51688364
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "filename": "terraform-provider-uds_0.10.0_windows_amd64.zip",
+          "download_url": "https://github.com/defenseunicorns/terraform-provider-uds/releases/download/v0.10.0/terraform-provider-uds_0.10.0_windows_amd64.zip",
+          "shasum": "a3275650ccf937d9e601635d40be4b32f21d02bf5103038e1bfcf35870a94c2d",
+          "h1": "h1:1/29C4mSfhcA3WYI46WEbrOTfDuY5gTl8cztErihCyo=",
+          "size": 58687792
+        }
+      ],
+      "discovered": "2026-12-16T06:17:28.846618459Z"
+    },
+    {
       "version": "0.9.1",
       "protocols": [
         "6.0"
@@ -1816,11 +1881,6 @@
     }
   ],
   "versions_errors": [
-    {
-      "version": "0.10.0",
-      "message": "checksums not found in release",
-      "utc_time": "2026-12-16T05:42:35.631281131Z"
-    },
     {
       "version": "0.10.0-nightly.20261216.693.1",
       "message": "checksums not found in release",
