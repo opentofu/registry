@@ -88,7 +88,11 @@ func diff(ctx context.Context, original, generated string) (string, error) {
 	if err := os.WriteFile(generatedPath, []byte(generatedJson), 0644); err != nil {
 		return "", fmt.Errorf("failed writing the file with the formatted generated data: %w", err)
 	}
-	return shell.Run(ctx, "diff", "-u", originalPath, generatedPath)
+	out, err := shell.Run(ctx, "diff", "-u", originalPath, generatedPath)
+	if code, ok := shell.ExitCode(err); ok && code < 2 { // diff returns 0 when no diff is detected and returns 1 when changes detected
+		return out, nil
+	}
+	return out, err
 }
 
 func jq(ctx context.Context, inputFile string) (string, error) {
