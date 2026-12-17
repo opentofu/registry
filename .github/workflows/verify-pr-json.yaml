@@ -25,7 +25,6 @@ jobs:
       - name: Verify PR JSON
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
         working-directory: ./src
         run: |
           go run ./cmd/verify-pr-json -repo-name "${{ github.event.repository.name }}" -repo-owner "${{ github.event.repository.owner.login }}" -pr-number "${{ github.event.pull_request.number }}"

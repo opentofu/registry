@@ -33,6 +33,10 @@ func main() {
 	ghClient := github.NewClient(ctx, logger, token)
 
 	files, err := ghClient.PRChangedFiles(*repoOwner, *repoName, *prNumber)
+	if err != nil {
+		logger.With("error", err).Error("Failed querying the changed files")
+		os.Exit(1)
+	}
 	moduleFiles, providerFiles := groupFiles(logger, files)
 
 	if len(moduleFiles) == 0 && len(providerFiles) == 0 {
