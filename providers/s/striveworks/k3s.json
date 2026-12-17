@@ -1,6 +1,71 @@
 {
   "versions": [
     {
+      "version": "1.3.0",
+      "protocols": [
+        "6.0"
+      ],
+      "shasums_url": "https://github.com/striveworks/terraform-provider-k3s/releases/download/v1.3.0/terraform-provider-k3s_1.3.0_SHA256SUMS",
+      "shasums_signature_url": "https://github.com/striveworks/terraform-provider-k3s/releases/download/v1.3.0/terraform-provider-k3s_1.3.0_SHA256SUMS.sig",
+      "targets": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "filename": "terraform-provider-k3s_1.3.0_darwin_amd64.zip",
+          "download_url": "https://github.com/striveworks/terraform-provider-k3s/releases/download/v1.3.0/terraform-provider-k3s_1.3.0_darwin_amd64.zip",
+          "shasum": "0a6c778ccd266b517ba513297b4fd26b199180ef346014f050275766301aaad2",
+          "h1": "h1:j9B1bQpkjUqLy7bzsYn88ZF+SpkNArtRBMv2xf7/GjU=",
+          "size": 8628728
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "filename": "terraform-provider-k3s_1.3.0_darwin_arm64.zip",
+          "download_url": "https://github.com/striveworks/terraform-provider-k3s/releases/download/v1.3.0/terraform-provider-k3s_1.3.0_darwin_arm64.zip",
+          "shasum": "9eb1490fb4e150364ee0164ca194a8407d9484374a9a8b0765d4e6fe7acb2359",
+          "h1": "h1:aMAkhgBmjgrTjGdgU8OriQtuatwifvPgZn8FiRNBxNU=",
+          "size": 7990265
+        },
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "terraform-provider-k3s_1.3.0_linux_amd64.zip",
+          "download_url": "https://github.com/striveworks/terraform-provider-k3s/releases/download/v1.3.0/terraform-provider-k3s_1.3.0_linux_amd64.zip",
+          "shasum": "8b8dce9448ba511586b121a27b9f7163c4d55a1b3c13a80adfcffdb5ddbfa9be",
+          "h1": "h1:JM0F5KETFV2BG9+SzkyfVNqb0BU83gnLjABfsuzpWoc=",
+          "size": 8430474
+        },
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "filename": "terraform-provider-k3s_1.3.0_linux_arm64.zip",
+          "download_url": "https://github.com/striveworks/terraform-provider-k3s/releases/download/v1.3.0/terraform-provider-k3s_1.3.0_linux_arm64.zip",
+          "shasum": "feb0924fce3a17ef4eabf3e1e7c40a11e8b67dc7b549bdacc515ec1baccf4f24",
+          "h1": "h1:fH5fcxD188+vm0GwyijveMobajlBgOR2rZUoqGmR+Xk=",
+          "size": 7611365
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "filename": "terraform-provider-k3s_1.3.0_windows_amd64.zip",
+          "download_url": "https://github.com/striveworks/terraform-provider-k3s/releases/download/v1.3.0/terraform-provider-k3s_1.3.0_windows_amd64.zip",
+          "shasum": "2f9021dadb7cdddce07fb22c0c44e134f639735fb4b31b2f86055f85b1ef7df5",
+          "h1": "h1:VRGsF4ifhutCU4WEeJFHhA35vFEouFd1waIEqkOy0V4=",
+          "size": 8670748
+        },
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "filename": "terraform-provider-k3s_1.3.0_windows_arm64.zip",
+          "download_url": "https://github.com/striveworks/terraform-provider-k3s/releases/download/v1.3.0/terraform-provider-k3s_1.3.0_windows_arm64.zip",
+          "shasum": "5ae74c1f12c0234089007910cdfca2d1bb321c440662f1a5864233e23a339660",
+          "h1": "h1:8+OIujO9VqratA9mMl2H/6yyK2rlCuvyl4BTbGZISqI=",
+          "size": 7702650
+        }
+      ],
+      "discovered": "2026-12-17T20:58:02.701750164Z"
+    },
+    {
       "version": "1.2.2",
       "protocols": [
         "6.0"
@@ -1757,11 +1822,6 @@
     }
   ],
   "versions_errors": [
-    {
-      "version": "1.3.0",
-      "message": "checksums not found in release",
-      "utc_time": "2026-12-17T20:22:56.834780543Z"
-    },
     {
       "version": "1.0.0-rc.1",
       "message": "checksums not found in release",
