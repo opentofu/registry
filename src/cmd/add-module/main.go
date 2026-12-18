@@ -10,26 +10,15 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/opentofu/registry-stable/internal/blacklist"
+	addmodule "github.com/opentofu/registry-stable/internal/backends/add-module"
 	"github.com/opentofu/registry-stable/internal/git"
 	"github.com/opentofu/registry-stable/internal/github"
-	"github.com/opentofu/registry-stable/internal/module"
-
-	regaddr "github.com/opentofu/registry-address"
 )
 
 const (
 	gitUsername  = "OpenTofu Automation"
 	gitUseremail = "no-reply@opentofu.org"
 )
-
-type Output struct {
-	File      string
-	Namespace string
-	Name      string
-	Target    string
-	Exists    bool
-}
 
 func main() {
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
@@ -52,13 +41,6 @@ func main() {
 	}
 	moduleDataDir := filepath.Join(registryDir, "modules")
 
-	bl, err := blacklist.Load()
-	if err != nil {
-		logger.Error("Failed to load blacklist", slog.Any("err", err))
-		os.Exit(1)
-	}
-	logger.Info("Loaded blacklist successfully")
-
 	token, err := github.EnvAuthToken()
 	if err != nil {
 		logger.Error("Initialization Error", slog.Any("err", err))
@@ -66,77 +48,18 @@ func main() {
 	}
 	ghClient := github.NewClient(ctx, logger, token)
 
-	output := Output{Exists: false}
-
-	err = func() error {
-		repository, err := extractRepository(*issueBody)
-		if err != nil {
-			return err
-		}
-
-		// Lower case input
-		re := regexp.MustCompile("(?P<Namespace>[a-zA-Z0-9-]+)/terraform-(?P<Target>[a-zA-Z0-9]*)-(?P<Name>[a-zA-Z0-9-]*)")
-		match := re.FindStringSubmatch(repository)
-		if match == nil {
-			return fmt.Errorf("Invalid repository name: %s", repository)
-		}
-
-		submitted := module.Module{
-			Namespace:    match[re.SubexpIndex("Namespace")],
-			Name:         match[re.SubexpIndex("Name")],
-			TargetSystem: match[re.SubexpIndex("Target")],
-			Directory:    moduleDataDir,
-			Logger:       logger,
-			Github:       ghClient,
-			Blacklist:    bl,
-		}
-
-		_, err = regaddr.ParseModuleSource(fmt.Sprintf("%s/%s/%s", submitted.Namespace, submitted.Name, submitted.TargetSystem))
-		if err != nil {
-			return err
-		}
-
-		modules, err := module.ListModules(moduleDataDir, "", logger, ghClient, bl)
-		if err != nil {
-			return err
-		}
-		for _, p := range modules {
-			if strings.EqualFold(p.RepositoryURL(), submitted.RepositoryURL()) {
-				output.Exists = true
-				return fmt.Errorf("Repository already exists in the registry: %s", p.RepositoryURL())
-			}
-		}
-
-		err = submitted.WriteMetadata(module.Metadata{})
-		if err != nil {
-			return fmt.Errorf("an unexpected error occurred: %w", err)
-		}
-
-		err = submitted.UpdateMetadataFile()
-		if err != nil {
-			return fmt.Errorf("an unexpected error occurred: %w", err)
-		}
-
-		meta, err := submitted.ReadMetadata()
-		if err != nil {
-			return fmt.Errorf("an unexpected error occurred: %w", err)
-		}
-		if len(meta.Versions) == 0 {
-			return fmt.Errorf("no versions detected for repository %s", submitted.RepositoryURL())
-		}
-
-		output.Namespace = submitted.Namespace
-		output.Name = submitted.Name
-		output.Target = submitted.TargetSystem
-		output.File = submitted.MetadataPath()
-		return nil
-	}()
-
+	moduleGenerator, err := addmodule.New(logger, ghClient)
+	if err != nil {
+		logger.With("error", err).Error("Failed to initialise the module generator")
+		os.Exit(1)
+	}
 	addIssueComment := func(comment string) {
 		if gherr := ghClient.AddIssueComment(*repoOwner, *repoName, comment, *issueNumber); gherr != nil {
 			logger.Error("Adding issue comment failed", slog.Any("err", gherr))
 		}
 	}
+
+	output, err := moduleGenerator.Run(extractRepositoryFunc(*issueBody), moduleDataDir)
 	// if there is an issue with the module metadata or with the submission, exit early
 	if err != nil {
 		logger.Error("Unable to add module", slog.Any("err", err))
@@ -199,24 +122,26 @@ Closes #%d.`, output.File, output.Namespace, output.Name, output.Target, *issueN
 	}
 }
 
-func extractRepository(issueBody string) (string, error) {
-	reg := regexp.MustCompile("^[a-zA-Z0-9-]+/terraform-[a-zA-Z0-9-]+$")
-	cleaned := strings.TrimSpace(issueBody)
-	if len(cleaned) == 0 {
-		return "", fmt.Errorf("No valid information provided by the user")
-	}
-	_, after, ok := strings.Cut(issueBody, "### Module Repository")
-	if !ok {
-		return "", fmt.Errorf("No module information marker found")
-	}
-	repository := after
-	repository = strings.TrimSpace(repository)
-	repository = strings.ToLower(repository)
-	repository = strings.Replace(repository, "https://github.com/", "", -1)
-	repository = strings.Replace(repository, "github.com/", "", -1)
-	if !reg.Match([]byte(repository)) {
-		return "", fmt.Errorf("Failed validation: Invalid repository name: %q. Please edit your issue to state the name of the repository in the format of ORGANIZATION/terraform-NAME-TARGETSYSTEM.", repository)
-	}
+func extractRepositoryFunc(issueBody string) func() (string, error) {
+	return func() (string, error) {
+		reg := regexp.MustCompile("^[a-zA-Z0-9-]+/terraform-[a-zA-Z0-9-]+$")
+		cleaned := strings.TrimSpace(issueBody)
+		if len(cleaned) == 0 {
+			return "", fmt.Errorf("No valid information provided by the user")
+		}
+		_, after, ok := strings.Cut(issueBody, "### Module Repository")
+		if !ok {
+			return "", fmt.Errorf("No module information marker found")
+		}
+		repository := after
+		repository = strings.TrimSpace(repository)
+		repository = strings.ToLower(repository)
+		repository = strings.Replace(repository, "https://github.com/", "", -1)
+		repository = strings.Replace(repository, "github.com/", "", -1)
+		if !reg.Match([]byte(repository)) {
+			return "", fmt.Errorf("Failed validation: Invalid repository name: %q. Please edit your issue to state the name of the repository in the format of ORGANIZATION/terraform-NAME-TARGETSYSTEM.", repository)
+		}
 
-	return repository, nil
+		return repository, nil
+	}
 }

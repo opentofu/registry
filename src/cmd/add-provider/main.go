@@ -10,27 +10,17 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/opentofu/registry-stable/internal/blacklist"
+	regaddr "github.com/opentofu/registry-address"
+	addprovider "github.com/opentofu/registry-stable/internal/backends/add-provider"
 	"github.com/opentofu/registry-stable/internal/git"
 	"github.com/opentofu/registry-stable/internal/github"
 	"github.com/opentofu/registry-stable/internal/gpg"
-	"github.com/opentofu/registry-stable/internal/provider"
-
-	regaddr "github.com/opentofu/registry-address"
 )
 
 const (
 	gitUsername  = "OpenTofu Automation"
 	gitUseremail = "no-reply@opentofu.org"
 )
-
-type Output struct {
-	File       string
-	Namespace  string
-	Name       string
-	Validation string
-	Exists     bool
-}
 
 func main() {
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
@@ -54,13 +44,6 @@ func main() {
 	providerDataDir := filepath.Join(registryDir, "providers")
 	keysDataDir := filepath.Join(registryDir, "keys")
 
-	bl, err := blacklist.Load()
-	if err != nil {
-		logger.Error("Failed to load blacklist", slog.Any("err", err))
-		os.Exit(1)
-	}
-	logger.Info("Loaded blacklist successfully")
-
 	token, err := github.EnvAuthToken()
 	if err != nil {
 		logger.Error("Initialization Error", slog.Any("err", err))
@@ -68,75 +51,17 @@ func main() {
 	}
 	ghClient := github.NewClient(ctx, logger, token)
 
-	output := Output{Exists: false}
-
-	err = func() error {
-		repository, err := extractRepository(*issueBody)
-		if err != nil {
-			return err
-		}
-
-		// Lower case input
-		re := regexp.MustCompile("(?P<Namespace>[a-zA-Z0-9-]+)/terraform-provider-(?P<Name>[a-zA-Z0-9-]*)")
-		match := re.FindStringSubmatch(strings.ToLower(repository))
-		if match == nil {
-			return fmt.Errorf("Invalid repository name: %s", repository) //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
-		}
-
-		submitted := provider.Provider{
-			Namespace:    match[re.SubexpIndex("Namespace")],
-			ProviderName: match[re.SubexpIndex("Name")],
-			Directory:    providerDataDir,
-			Logger:       logger,
-			Github:       ghClient,
-			Blacklist:    bl,
-		}
-
-		_, err = regaddr.ParseProviderSource(fmt.Sprintf("%s/%s", submitted.Namespace, submitted.ProviderName))
-		if err != nil {
-			return err
-		}
-
-		providers, err := provider.ListProviders(providerDataDir, "", logger, ghClient, bl)
-		if err != nil {
-			return err
-		}
-		for _, p := range providers {
-			if strings.EqualFold(p.RepositoryURL(), submitted.RepositoryURL()) {
-				output.Exists = true
-				return fmt.Errorf("Repository already exists in the registry, %s", p.RepositoryURL()) //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
-			}
-		}
-
-		err = submitted.WriteMetadata(provider.Metadata{})
-		if err != nil {
-			return fmt.Errorf("An unexpected error occured: %w", err) //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
-		}
-
-		err = submitted.UpdateMetadataFile()
-		if err != nil {
-			return fmt.Errorf("An unexpected error occured: %w", err) //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
-		}
-
-		meta, err := submitted.ReadMetadata()
-		if err != nil {
-			return fmt.Errorf("An unexpected error occured: %w", err) //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
-		}
-		if len(meta.Versions) == 0 {
-			return fmt.Errorf("No valid versions are detected for repository %s. Please check the releases and their checksum files.", submitted.RepositoryURL()) //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
-		}
-
-		output.Namespace = submitted.Namespace
-		output.Name = submitted.ProviderName
-		output.File = submitted.MetadataPath()
-		return nil
-	}()
-
+	providerGenerator, err := addprovider.New(logger, ghClient)
+	if err != nil {
+		logger.With("error", err).Error("Failed to initialise the provider generator")
+		os.Exit(1)
+	}
 	addIssueComment := func(comment string) {
 		if gherr := ghClient.AddIssueComment(*repoOwner, *repoName, comment, *issueNumber); gherr != nil {
 			logger.Error("Adding issue comment failed", slog.Any("err", gherr))
 		}
 	}
+	output, err := providerGenerator.Run(extractRepositoryFunc(*issueBody), providerDataDir)
 	// if there is an issue with the provider metadata or with the submission, exit early
 	if err != nil {
 		logger.Error("Unable to add provider", slog.Any("err", err))
@@ -232,24 +157,26 @@ func missingGpgKeysWarning(namespace, name, gpgDataDir string) (string, error) {
 	return "", nil
 }
 
-func extractRepository(issueBody string) (string, error) {
-	reg := regexp.MustCompile("^[a-zA-Z0-9-]+/terraform-provider-[a-zA-Z0-9-]+$")
-	cleaned := strings.TrimSpace(issueBody)
-	if len(cleaned) == 0 {
-		return "", fmt.Errorf("No valid information provided by the user")
-	}
-	_, after, ok := strings.Cut(issueBody, "### Provider Repository")
-	if !ok {
-		return "", fmt.Errorf("No provider information marker found")
-	}
-	repository := after
-	repository = strings.TrimSpace(repository)
-	repository = strings.ToLower(repository)
-	repository = strings.Replace(repository, "https://github.com/", "", -1)
-	repository = strings.Replace(repository, "github.com/", "", -1)
-	if !reg.Match([]byte(repository)) {
-		return "", fmt.Errorf("Failed validation: Invalid repository name: %q. Please edit your issue to state the name of the repository in the format of ORGANIZATION/terraform-provider-NAME.", repository)
-	}
+func extractRepositoryFunc(issueBody string) func() (string, error) {
+	return func() (string, error) {
+		reg := regexp.MustCompile("^[a-zA-Z0-9-]+/terraform-provider-[a-zA-Z0-9-]+$")
+		cleaned := strings.TrimSpace(issueBody)
+		if len(cleaned) == 0 {
+			return "", fmt.Errorf("No valid information provided by the user")
+		}
+		_, after, ok := strings.Cut(issueBody, "### Provider Repository")
+		if !ok {
+			return "", fmt.Errorf("No provider information marker found")
+		}
+		repository := after
+		repository = strings.TrimSpace(repository)
+		repository = strings.ToLower(repository)
+		repository = strings.Replace(repository, "https://github.com/", "", -1)
+		repository = strings.Replace(repository, "github.com/", "", -1)
+		if !reg.Match([]byte(repository)) {
+			return "", fmt.Errorf("Failed validation: Invalid repository name: %q. Please edit your issue to state the name of the repository in the format of ORGANIZATION/terraform-provider-NAME.", repository)
+		}
 
-	return repository, nil
+		return repository, nil
+	}
 }
