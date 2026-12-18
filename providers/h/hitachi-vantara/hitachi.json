@@ -1,6 +1,35 @@
 {
   "versions": [
     {
+      "version": "2.5.0",
+      "protocols": [
+        "5.0"
+      ],
+      "shasums_url": "https://github.com/hitachi-vantara/terraform-provider-hitachi/releases/download/v2.5.0/terraform-provider-hitachi_2.5.0_SHA256SUMS",
+      "shasums_signature_url": "https://github.com/hitachi-vantara/terraform-provider-hitachi/releases/download/v2.5.0/terraform-provider-hitachi_2.5.0_SHA256SUMS.sig",
+      "targets": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "terraform-provider-hitachi_2.5.0_linux_amd64.zip",
+          "download_url": "https://github.com/hitachi-vantara/terraform-provider-hitachi/releases/download/v2.5.0/terraform-provider-hitachi_2.5.0_linux_amd64.zip",
+          "shasum": "f1c39197fddc1b8f71259fb997cd67c63f96c542cffe711b21aeeb07ebfcd6d2",
+          "h1": "h1:czWRfYlWmDBWYGupnhqRQyk4cFoemm5LrLROM+yvqKM=",
+          "size": 8165394
+        },
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "filename": "terraform-provider-hitachi_2.5.0_linux_arm64.zip",
+          "download_url": "https://github.com/hitachi-vantara/terraform-provider-hitachi/releases/download/v2.5.0/terraform-provider-hitachi_2.5.0_linux_arm64.zip",
+          "shasum": "34cca8ceb4d492346bba4cd54563d795e44212bb0b19d3a6e6d190a66e511fe0",
+          "h1": "h1:d9pMqGcIR3+IzVV5td35vYTWNCPHY/6adzqxIxVTTrY=",
+          "size": 7417427
+        }
+      ],
+      "discovered": "2026-12-18T10:31:30.333461447Z"
+    },
+    {
       "version": "2.4.0",
       "protocols": [
         "5.0"
@@ -910,11 +939,6 @@
     }
   ],
   "versions_errors": [
-    {
-      "version": "2.5.0",
-      "message": "checksums not found in release",
-      "utc_time": "2026-12-18T09:57:22.45340197Z"
-    },
     {
       "version": "2.0.5",
       "message": "checksums not found in release",
