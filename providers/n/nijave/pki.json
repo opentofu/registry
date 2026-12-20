@@ -1,6 +1,89 @@
 {
   "versions": [
     {
+      "version": "1.1.5",
+      "protocols": [
+        "6.0"
+      ],
+      "shasums_url": "https://github.com/nijave/terraform-provider-pki/releases/download/v1.1.5/terraform-provider-pki_1.1.5_SHA256SUMS",
+      "shasums_signature_url": "https://github.com/nijave/terraform-provider-pki/releases/download/v1.1.5/terraform-provider-pki_1.1.5_SHA256SUMS.sig",
+      "targets": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "filename": "terraform-provider-pki_1.1.5_darwin_amd64.zip",
+          "download_url": "https://github.com/nijave/terraform-provider-pki/releases/download/v1.1.5/terraform-provider-pki_1.1.5_darwin_amd64.zip",
+          "shasum": "a4622cb77d879f0fe2d08321fd1fecdb7283ba9016bed0c51d434a0be226e878",
+          "h1": "h1:clzYeSF7JomfrlxcpqDBPS+KhWo+H7w1rxxPWIHQJus=",
+          "size": 7245377
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "filename": "terraform-provider-pki_1.1.5_darwin_arm64.zip",
+          "download_url": "https://github.com/nijave/terraform-provider-pki/releases/download/v1.1.5/terraform-provider-pki_1.1.5_darwin_arm64.zip",
+          "shasum": "7a4ea7d4e29e27ad3a94b86967278912c864354d8af9ef497c36e8d95abd7f82",
+          "h1": "h1:qZeaaT41+/Jvg9ei/gQCw6WWXzDYN/TiqEag0qIn+IQ=",
+          "size": 6696894
+        },
+        {
+          "os": "freebsd",
+          "arch": "amd64",
+          "filename": "terraform-provider-pki_1.1.5_freebsd_amd64.zip",
+          "download_url": "https://github.com/nijave/terraform-provider-pki/releases/download/v1.1.5/terraform-provider-pki_1.1.5_freebsd_amd64.zip",
+          "shasum": "7a2085732a6a0799ff898f95f0c6b2b2a4107b816a5281d678f674d63f0aaf01",
+          "h1": "h1:po5str6yKW3BZYVEj4Nvyj4Zh90Ywnj6LlIW5Irkmjs=",
+          "size": 7029029
+        },
+        {
+          "os": "freebsd",
+          "arch": "arm64",
+          "filename": "terraform-provider-pki_1.1.5_freebsd_arm64.zip",
+          "download_url": "https://github.com/nijave/terraform-provider-pki/releases/download/v1.1.5/terraform-provider-pki_1.1.5_freebsd_arm64.zip",
+          "shasum": "1eae7ccc91b571bb33e0c869e600260dc4843355801664a463ad0b919860c3aa",
+          "h1": "h1:e7u/iyD0Iot5vzv6jWILaSHJ7UyHpptmq+svilSYgXo=",
+          "size": 6337595
+        },
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "terraform-provider-pki_1.1.5_linux_amd64.zip",
+          "download_url": "https://github.com/nijave/terraform-provider-pki/releases/download/v1.1.5/terraform-provider-pki_1.1.5_linux_amd64.zip",
+          "shasum": "4edb22cd32b6d8311e390db14ac8296d7b03e439e9f7fa226efbcb2fd710a9ef",
+          "h1": "h1:JK0PV07nkRIUaW2YcF7MzOmCt8KYjsd2VjzOKVrZOdQ=",
+          "size": 7056315
+        },
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "filename": "terraform-provider-pki_1.1.5_linux_arm64.zip",
+          "download_url": "https://github.com/nijave/terraform-provider-pki/releases/download/v1.1.5/terraform-provider-pki_1.1.5_linux_arm64.zip",
+          "shasum": "6218dfb795e5b5cc33f2193ee3ff35c99ababc6da0063c46857281478059c221",
+          "h1": "h1:WRkihNLg8eAPKGYOhlBS3vxKBBWJCHdeW+80wQUkLZ8=",
+          "size": 6365607
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "filename": "terraform-provider-pki_1.1.5_windows_amd64.zip",
+          "download_url": "https://github.com/nijave/terraform-provider-pki/releases/download/v1.1.5/terraform-provider-pki_1.1.5_windows_amd64.zip",
+          "shasum": "11c210f096c02dce8493a7197984530fb08b2c1924dd03f25ed9159d93647843",
+          "h1": "h1:BSmIGemBuDj+NrVMFX1CuDlzAesjlRYj7w5jnaE8QlQ=",
+          "size": 7266895
+        },
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "filename": "terraform-provider-pki_1.1.5_windows_arm64.zip",
+          "download_url": "https://github.com/nijave/terraform-provider-pki/releases/download/v1.1.5/terraform-provider-pki_1.1.5_windows_arm64.zip",
+          "shasum": "6e8ea4834a1ff3938ec5d9bc2c3318a08bd477438a3f2cc412a718c2c8d87bb7",
+          "h1": "h1:ADwJQ4KFauJkvP5XIBYeToW2Ej0BDIpgneMe/ftd55c=",
+          "size": 6459862
+        }
+      ],
+      "discovered": "2026-12-20T18:31:54.408182875Z"
+    },
+    {
       "version": "1.1.4",
       "protocols": [
         "6.0"
@@ -497,13 +580,6 @@
         }
       ],
       "discovered": "2026-08-03T06:26:49.433772193Z"
-    }
-  ],
-  "versions_errors": [
-    {
-      "version": "1.1.5",
-      "message": "checksums not found in release",
-      "utc_time": "2026-12-20T17:52:26.739507848Z"
     }
   ]
 }
