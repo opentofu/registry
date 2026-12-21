@@ -40,7 +40,7 @@ func processModules(ctx context.Context, logger *slog.Logger, ghClient github.Cl
 			output, err := modulesGenerator.Run(moduleFileToRepositoryFunc(moduleFile), tmp)
 			if err != nil {
 				logger.With("error", err).Error("Failed to regenerate module")
-				outputCollector.WriteString(fmt.Sprintf("### Module `%s`\nFailed to regenerate JSON from source repository.\n", output.Repository))
+				_, _ = fmt.Fprintf(outputCollector, "### Module `%s`\nFailed to regenerate JSON from source repository.\n", output.Repository)
 				return
 			}
 			logger = logger.With("repository", output.Repository)
@@ -48,22 +48,22 @@ func processModules(ctx context.Context, logger *slog.Logger, ghClient github.Cl
 			if _, err := os.Stat(generatedFile); err != nil {
 				if os.IsNotExist(err) {
 					logger.With("error", err).Error("Regeneration produced no output file")
-					outputCollector.WriteString(fmt.Sprintf("### Module `%s`\nRegeneration produced no output file.\n", output.Repository))
+					_, _ = fmt.Fprintf(outputCollector, "### Module `%s`\nRegeneration produced no output file.\n", output.Repository)
 					return
 				}
 				logger.With("error", err).Error("Error checking the generated file existence")
-				outputCollector.WriteString(fmt.Sprintf("### Module `%s`\nError checking the generated file existence.\n", output.Repository))
+				_, _ = fmt.Fprintf(outputCollector, "### Module `%s`\nError checking the generated file existence.\n", output.Repository)
 				return
 			}
 			diffOutput, err := diff(ctx, filepath.Join("../", moduleFile), generatedFile)
 			if err != nil {
 				logger.With("error", err).With("original_file", moduleFile).With("generated_file", generatedFile).Error("Failed to diff files")
-				outputCollector.WriteString(fmt.Sprintf("### Module `%s`\nFailed to diff module files", output.Repository))
+				_, _ = fmt.Fprintf(outputCollector, "### Module `%s`\nFailed to diff module files", output.Repository)
 				return
 			}
 			if diffOutput := strings.TrimSpace(diffOutput); diffOutput != "" {
 				logger.With("error", err).With("original_file", moduleFile).With("generated_file", generatedFile).Error("JSON does not match regenerated output. PR may contain tampered data.")
-				outputCollector.WriteString(fmt.Sprintf("### Module `%s`\nJSON does not match regenerated output:\n```diff\n%s\n```\n", output.Repository, diffOutput))
+				_, _ = fmt.Fprintf(outputCollector, "### Module `%s`\nJSON does not match regenerated output:\n```diff\n%s\n```\n", output.Repository, diffOutput)
 				return
 			}
 			logger.Info("PASS: Module JSON matches regenerated output.")
@@ -76,7 +76,7 @@ func moduleFileToRepositoryFunc(moduleFile string) func() (string, error) {
 	return func() (string, error) {
 		parts := strings.Split(moduleFile, "/")
 		if len(parts) < 3 {
-			return "", fmt.Errorf("The given file %q cannot be used to extract module repository information", moduleFile)
+			return "", fmt.Errorf("The given file %q cannot be used to extract module repository information", moduleFile) //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
 		}
 		target := strings.ToLower(strings.ReplaceAll(parts[len(parts)-1], ".json", ""))
 		name := strings.ToLower(parts[len(parts)-2])

@@ -127,19 +127,19 @@ func extractRepositoryFunc(issueBody string) func() (string, error) {
 		reg := regexp.MustCompile("^[a-zA-Z0-9-]+/terraform-[a-zA-Z0-9-]+$")
 		cleaned := strings.TrimSpace(issueBody)
 		if len(cleaned) == 0 {
-			return "", fmt.Errorf("No valid information provided by the user")
+			return "", fmt.Errorf("No valid information provided by the user") //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
 		}
 		_, after, ok := strings.Cut(issueBody, "### Module Repository")
 		if !ok {
-			return "", fmt.Errorf("No module information marker found")
+			return "", fmt.Errorf("No module information marker found") //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
 		}
 		repository := after
 		repository = strings.TrimSpace(repository)
 		repository = strings.ToLower(repository)
-		repository = strings.Replace(repository, "https://github.com/", "", -1)
-		repository = strings.Replace(repository, "github.com/", "", -1)
+		repository = strings.ReplaceAll(repository, "https://github.com/", "")
+		repository = strings.ReplaceAll(repository, "github.com/", "")
 		if !reg.Match([]byte(repository)) {
-			return "", fmt.Errorf("Failed validation: Invalid repository name: %q. Please edit your issue to state the name of the repository in the format of ORGANIZATION/terraform-NAME-TARGETSYSTEM.", repository)
+			return "", fmt.Errorf("Failed validation: Invalid repository name: %q. Please edit your issue to state the name of the repository in the format of ORGANIZATION/terraform-NAME-TARGETSYSTEM.", repository) //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
 		}
 
 		return repository, nil

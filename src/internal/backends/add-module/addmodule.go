@@ -60,7 +60,7 @@ func (mfg *ModuleFileGenerator) Run(repositoryCb func() (string, error), moduleD
 		re := regexp.MustCompile("(?P<Namespace>[a-zA-Z0-9-]+)/terraform-(?P<Target>[a-zA-Z0-9]*)-(?P<Name>[a-zA-Z0-9-]*)")
 		match := re.FindStringSubmatch(repository)
 		if match == nil {
-			return fmt.Errorf("Invalid repository name: %s", repository)
+			return fmt.Errorf("Invalid repository name: %s", repository) //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
 		}
 
 		submitted := module.Module{
@@ -85,7 +85,7 @@ func (mfg *ModuleFileGenerator) Run(repositoryCb func() (string, error), moduleD
 		for _, p := range modules {
 			if strings.EqualFold(p.RepositoryURL(), submitted.RepositoryURL()) {
 				res.Exists = true
-				return fmt.Errorf("Repository already exists in the registry: %s", p.RepositoryURL())
+				return fmt.Errorf("Repository already exists in the registry: %s", p.RepositoryURL()) //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
 			}
 		}
 
