@@ -22,7 +22,7 @@ jobs:
         run: |
           cd src
           mkdir bin
-          find ./cmd/* -type d | xargs -I '{}' go build -o ./bin/{} {}/main.go
+          find ./cmd/* -type d | xargs -I '{}' go build -o ./bin/{} {}
           echo "Commands built:"
           ls -la ./bin/cmd/
           rm -rf bin
