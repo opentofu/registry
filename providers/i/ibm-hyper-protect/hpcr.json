@@ -1,6 +1,135 @@
 {
   "versions": [
     {
+      "version": "1.22.2",
+      "protocols": [
+        "5.0",
+        "6.0"
+      ],
+      "shasums_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_SHA256SUMS",
+      "shasums_signature_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_SHA256SUMS.sig",
+      "targets": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "filename": "terraform-provider-hpcr_1.22.2_darwin_amd64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_darwin_amd64.zip",
+          "shasum": "fc859e5bf23b1b66cf15949fad65c8987a58407074ec40967ced64b02d509918",
+          "h1": "h1:pLGuPfjWWxNx/nl3u2WGEKWu3sPEmft1idnCkHRP9Hs=",
+          "size": 7938787
+        },
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "filename": "terraform-provider-hpcr_1.22.2_darwin_arm64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_darwin_arm64.zip",
+          "shasum": "c21699e7b7988d62aec17e1f148313e6d62d628cfa17db614352eb8a6c57a467",
+          "h1": "h1:rWTFgc5xNZ01DzdZcSZD1ThWu5lPujJUHZiD/dBaTvA=",
+          "size": 7364502
+        },
+        {
+          "os": "freebsd",
+          "arch": "386",
+          "filename": "terraform-provider-hpcr_1.22.2_freebsd_386.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_freebsd_386.zip",
+          "shasum": "b89b788329b76ed02522edbcf9a8269b971d8cebbcb5c1b6473df435753a3962",
+          "h1": "h1:0/5VgKYB/ood0bhZDaNhYPviMdi+r+cBY/gcZLCxYlc=",
+          "size": 7327912
+        },
+        {
+          "os": "freebsd",
+          "arch": "amd64",
+          "filename": "terraform-provider-hpcr_1.22.2_freebsd_amd64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_freebsd_amd64.zip",
+          "shasum": "4da2c9f134da2338f3cdc33fa458b7fda134861b1b6d61b00dc8c93659f99932",
+          "h1": "h1:yjR2OAki+hRTNTBIUkotb1PPca9OC/pzxAT2Up9j+RU=",
+          "size": 7717452
+        },
+        {
+          "os": "freebsd",
+          "arch": "arm",
+          "filename": "terraform-provider-hpcr_1.22.2_freebsd_arm.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_freebsd_arm.zip",
+          "shasum": "8fa2986bb466f4d50c60123aaa22dd07503318c6d7fd8ba216759c6183d5a3a0",
+          "h1": "h1:pM8j/aMZQzjsoATsIAFGzOxq/WQI1LOhHWd5Z4cOtrg=",
+          "size": 7296972
+        },
+        {
+          "os": "freebsd",
+          "arch": "arm64",
+          "filename": "terraform-provider-hpcr_1.22.2_freebsd_arm64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_freebsd_arm64.zip",
+          "shasum": "07bf79b1413178a121e90b98841bf2af703df0d4884e9a0c30c21beda557cf87",
+          "h1": "h1:yYwTyppRhLXL3UlaYuWJ45zdg3UnyDPvF2Z2SkD1XF0=",
+          "size": 6977617
+        },
+        {
+          "os": "linux",
+          "arch": "386",
+          "filename": "terraform-provider-hpcr_1.22.2_linux_386.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_linux_386.zip",
+          "shasum": "cb7d23b86e55128208786cd21229294668bc703ac800a03f214edbf4cec182f9",
+          "h1": "h1:Em8KiUzfwtcNoxJhwcuHd3SKYuJuOlitmQHUK6hjqsw=",
+          "size": 7364660
+        },
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "filename": "terraform-provider-hpcr_1.22.2_linux_amd64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_linux_amd64.zip",
+          "shasum": "5215d842a057a8c17c1264abf5c40261b68cc24dacf77003aebddcc01e5f3126",
+          "h1": "h1:iylzlb9eho9pjEpz6R9wyFJKGnBfpM9U+VoDq60iGCE=",
+          "size": 7746403
+        },
+        {
+          "os": "linux",
+          "arch": "arm",
+          "filename": "terraform-provider-hpcr_1.22.2_linux_arm.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_linux_arm.zip",
+          "shasum": "23b976c06a6b6833b127b90e14b94202aaee63ffd9ef1df568ce6125a6da0ddf",
+          "h1": "h1:WYMxeve/OdsZKYNJPQ/KjR4hwkGyiq0w39zKkEfP1Dw=",
+          "size": 7324554
+        },
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "filename": "terraform-provider-hpcr_1.22.2_linux_arm64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_linux_arm64.zip",
+          "shasum": "d8eca5529a0266b7c1a62473e37cca2b953521341abe2d2c0a3b4aa7018e8817",
+          "h1": "h1:e6Yi89tJE20p+nmF57EURS+aiK7BnIDz9xVFZGNAepI=",
+          "size": 7011922
+        },
+        {
+          "os": "windows",
+          "arch": "386",
+          "filename": "terraform-provider-hpcr_1.22.2_windows_386.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_windows_386.zip",
+          "shasum": "c6be03b1aea9eca1d71270feaada71bccc8f5ee141bd86191139be8e92a99468",
+          "h1": "h1:wULNFzu4lzfwiHQ42S7QxTTVoGnI3yUneKGkCIm53as=",
+          "size": 7709794
+        },
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "filename": "terraform-provider-hpcr_1.22.2_windows_amd64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_windows_amd64.zip",
+          "shasum": "1881855dc4b0aa781ceecfd23d5aff0d23cebb7210389b1bc4621107de18c26f",
+          "h1": "h1:2ofCyTX9Aw3D96mHVCSJDs5dAeun3FIrB3aKGB1Bfi8=",
+          "size": 7971475
+        },
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "filename": "terraform-provider-hpcr_1.22.2_windows_arm64.zip",
+          "download_url": "https://github.com/ibm-hyper-protect/terraform-provider-hpcr/releases/download/v1.22.2/terraform-provider-hpcr_1.22.2_windows_arm64.zip",
+          "shasum": "bc0300ef37b364f8271120392e32911f4147526d252ac10a52be32fb490981b7",
+          "h1": "h1:AQoOtfNYEiBncn3blwxHdDigifkn325b+f0IBTuUeU4=",
+          "size": 7103629
+        }
+      ],
+      "discovered": "2026-12-23T04:17:29.953290109Z"
+    },
+    {
       "version": "1.22.1",
       "protocols": [
         "5.0",
@@ -18425,11 +18554,6 @@
     }
   ],
   "versions_errors": [
-    {
-      "version": "1.22.2",
-      "message": "checksums not found in release",
-      "utc_time": "2026-12-23T03:42:27.740102444Z"
-    },
     {
       "version": "1.10.3",
       "message": "checksums not found in release",
