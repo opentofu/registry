@@ -3,6 +3,7 @@ package generator
 import (
 	"fmt"
 	"log/slog"
+	"path/filepath"
 	"regexp"
 	"strings"
 
@@ -25,13 +26,19 @@ func (po *moduleOutput) BranchName() string {
 	return fmt.Sprintf("module-submission_%s_%s_%s", po.namespace, po.name, po.target)
 }
 
-func (po *moduleOutput) PullRequestDescription(issueNumber int, runURL string) string {
+func (po *moduleOutput) PullRequestDescription(dataDir string, issueNumber int, runURL string) string {
+	var fPath string
+	var err error
+	fPath, err = filepath.Rel(dataDir, po.file)
+	if err == nil {
+		fPath = po.file
+	}
 	return fmt.Sprintf(`Created %s for module %s/%s/%s.
 
 - **Source Issue:** #%d
 - **Created by:** [GitHub Actions Run](%s)
 
-Closes #%d.`, po.file, po.namespace, po.name, po.target, issueNumber, runURL, issueNumber)
+Closes #%d.`, fPath, po.namespace, po.name, po.target, issueNumber, runURL, issueNumber)
 }
 
 func (po *moduleOutput) InDataPath() []string {

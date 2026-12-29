@@ -136,7 +136,7 @@ func (s *Submission) run(generator generator.DataGenerator, check beforePullRequ
 	}
 
 	{ // PR creation
-		prDescription := output.PullRequestDescription(s.issueNumber, s.runURL)
+		prDescription := output.PullRequestDescription(dataDir, s.issueNumber, s.runURL)
 		prNumber, err := s.ghClient.CreatePullRequest(s.repoOwner, s.repoName, "main", branch, s.issueTitle, prDescription, false)
 		if err != nil {
 			s.logger.Error("Failed to create PR", slog.Any("err", err), slog.Any("file", output.File), slog.Any("branch", branch), slog.Any("issue_number", s.issueNumber))

@@ -25,7 +25,7 @@ type Output interface {
 	Namespacer
 	CommitMessage() string
 	BranchName() string
-	PullRequestDescription(issueNumber int, runURL string) string
+	PullRequestDescription(dataDir string, issueNumber int, runURL string) string
 
 	File() string
 	Exists() bool
