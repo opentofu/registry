@@ -71,7 +71,7 @@ func Module(logger *slog.Logger, ghClient github.Client) (*ModuleFileGenerator, 
 }
 
 // Run returns the Output and an error. Output is guaranteed to be valid even when is returned together with an error.
-func (mfg *ModuleFileGenerator) Run(repositoryCb func() (string, error), moduleDataDir string) (Output, error) {
+func (mfg *ModuleFileGenerator) Run(moduleDataDir string, repositoryCb SubmissionTargetRepositoryCb) (Output, error) {
 	res := &moduleOutput{}
 
 	err := func() error {

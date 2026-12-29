@@ -13,12 +13,12 @@ import (
 // RunModule is the method that gets executed from cmd/add-module.
 func (s *Submission) RunModule() {
 	providerDataDir := filepath.Join(s.registryDir, "modules")
-	providerGenerator, err := generator.Provider(s.logger, s.ghClient)
+	moduleGenerator, err := generator.Module(s.logger, s.ghClient)
 	if err != nil {
 		s.logger.With("error", err).Error("Failed to initialise the module generator")
 		os.Exit(1)
 	}
-	s.run(providerGenerator, noOpBeforePRCheck, providerDataDir, extractModuleRepoFunc(s.issueBody))
+	s.run(moduleGenerator, noOpBeforePRCheck, providerDataDir, extractModuleRepoFunc(s.issueBody))
 }
 
 func extractModuleRepoFunc(issueBody string) func() (string, error) {
