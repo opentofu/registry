@@ -151,12 +151,12 @@ func main() {
 	}
 
 	keyfileAbs := filepath.Join(keysDataDir, keyfile)
-	err = os.MkdirAll(path.Dir(keyfileAbs), 0755) //nolint: gomnd // 0755 is the default for os.MkdirAll
+	err = os.MkdirAll(path.Dir(keyfileAbs), 0755)
 	if err != nil {
 		panic(fmt.Sprintf("failed to create directory for %s: %s", keyfileAbs, err.Error()))
 	}
 
-	err = os.WriteFile(keyfileAbs, []byte(keyData), 0600) //nolint: gomnd // 0600 is fine for what we need, no other users should consume this
+	err = os.WriteFile(keyfileAbs, []byte(keyData), 0600)
 	if err != nil {
 		// Error already contains filePath so we don't need to add it again
 		panic(fmt.Sprintf("failed to write to file: %s", err.Error()))
@@ -460,17 +460,17 @@ func extractIssueData(issueBody string) (issueData, error) {
 	reg := regexp.MustCompile("^[a-zA-Z0-9-]*$")
 
 	if !reg.Match([]byte(data.namespace)) || len(data.namespace) == 0 {
-		return data, fmt.Errorf("Failed validation: Invalid namespace name: %q", data.namespace)
+		return data, fmt.Errorf("Failed validation: Invalid namespace name: %q", data.namespace) //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
 	}
 
 	if data.providerName == "_no response_" {
 		data.providerName = ""
 	}
 	if !reg.Match([]byte(data.providerName)) {
-		return data, fmt.Errorf("Failed validation: Invalid provider name: %q", data.providerName)
+		return data, fmt.Errorf("Failed validation: Invalid provider name: %q", data.providerName) //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
 	}
 	if strings.HasPrefix(data.providerName, "terraform-provider-") {
-		return data, fmt.Errorf("Failed validation: It seems like you accidentally added the 'terraform-provider-' prefix: %q", data.providerName)
+		return data, fmt.Errorf("Failed validation: It seems like you accidentally added the 'terraform-provider-' prefix: %q", data.providerName) //nolint:staticcheck // ST1005: keeping capitalized for user-facing output
 	}
 
 	return data, nil
