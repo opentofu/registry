@@ -37,7 +37,7 @@ func processModules(ctx context.Context, logger *slog.Logger, ghClient github.Cl
 				return
 			}
 			logger.Info("Regenerating module metadata")
-			output, err := modulesGenerator.Run(moduleFileToRepositoryFunc(moduleFile), tmp)
+			output, err := modulesGenerator.Run(tmp, moduleFileToRepositoryFunc(moduleFile))
 			if err != nil {
 				logger.With("error", err).Error("Failed to regenerate module")
 				_, _ = fmt.Fprintf(outputCollector, "### Module `%s`\nFailed to regenerate JSON from source repository.\n", output.Repository())
@@ -73,7 +73,7 @@ func processModules(ctx context.Context, logger *slog.Logger, ghClient github.Cl
 }
 
 // Path format: modules/{first_char}/{namespace}/{name}/{target}.json
-func moduleFileToRepositoryFunc(moduleFile string) func() (string, error) {
+func moduleFileToRepositoryFunc(moduleFile string) generators.SubmissionTargetRepositoryCb {
 	return func() (string, error) {
 		parts := strings.Split(moduleFile, "/")
 		if len(parts) < 3 {
