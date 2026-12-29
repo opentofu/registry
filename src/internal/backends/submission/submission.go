@@ -115,9 +115,9 @@ func (s *Submission) run(generator generator.DataGenerator, check beforePullRequ
 			s.addIssueComment(fmt.Sprintf("Failed validation: A branch already exists for this %s: %s", generator.Name(), branch))
 			os.Exit(1)
 		}
-		s.logger.Info("Adding updated files", slog.Any("file", output.File))
+		s.logger.Info("Adding updated files", slog.Any("file", output.File()))
 		if err := gitRunner.Add(output.File()); err != nil {
-			s.logger.Error("Adding updated files failed", slog.Any("err", err), slog.Any("file", output.File))
+			s.logger.Error("Adding updated files failed", slog.Any("err", err), slog.Any("file", output.File()))
 			os.Exit(1)
 		}
 		if err := gitRunner.Setup(gitUsername, gitUseremail); err != nil {
@@ -126,11 +126,11 @@ func (s *Submission) run(generator generator.DataGenerator, check beforePullRequ
 		}
 		commitMsg := output.CommitMessage()
 		if err := gitRunner.Commit(commitMsg, true); err != nil {
-			s.logger.Error("Failed commiting the changes", slog.Any("err", err), slog.Any("file", output.File), slog.Any("branch", branch))
+			s.logger.Error("Failed commiting the changes", slog.Any("err", err), slog.Any("file", output.File()), slog.Any("branch", branch))
 			os.Exit(1)
 		}
 		if err := gitRunner.Push("", branch, true); err != nil {
-			s.logger.Error("Failed pushing the changes", slog.Any("err", err), slog.Any("file", output.File), slog.Any("branch", branch))
+			s.logger.Error("Failed pushing the changes", slog.Any("err", err), slog.Any("file", output.File()), slog.Any("branch", branch))
 			os.Exit(1)
 		}
 	}
@@ -139,7 +139,7 @@ func (s *Submission) run(generator generator.DataGenerator, check beforePullRequ
 		prDescription := output.PullRequestDescription(dataDir, s.issueNumber, s.runURL)
 		prNumber, err := s.ghClient.CreatePullRequest(s.repoOwner, s.repoName, "main", branch, s.issueTitle, prDescription, false)
 		if err != nil {
-			s.logger.Error("Failed to create PR", slog.Any("err", err), slog.Any("file", output.File), slog.Any("branch", branch), slog.Any("issue_number", s.issueNumber))
+			s.logger.Error("Failed to create PR", slog.Any("err", err), slog.Any("file", output.File()), slog.Any("branch", branch), slog.Any("issue_number", s.issueNumber))
 			os.Exit(1)
 		}
 		s.addIssueComment(fmt.Sprintf("Your submission has been validated and has moved on to the pull request phase (#%d).  This issue has been locked.", prNumber))

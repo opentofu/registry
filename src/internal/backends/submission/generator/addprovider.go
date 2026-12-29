@@ -31,18 +31,19 @@ func (po *providerOutput) BranchName() string {
 }
 
 func (po *providerOutput) PullRequestDescription(dataDir string, issueNumber int, runURL string) string {
-	var fPath string
-	var err error
-	fPath, err = filepath.Rel(dataDir, po.file)
-	if err == nil {
-		fPath = po.file
+	createdFile := func() string {
+		fPath, err := filepath.Rel(dataDir, po.file)
+		if err == nil {
+			return filepath.Join(filepath.Base(dataDir), fPath)
+		}
+		return po.file
 	}
 	return fmt.Sprintf(`Created %s for provider %s/%s.
 
 - **Source Issue:** #%d
 - **Created by:** [GitHub Actions Run](%s)
 
-Closes #%d.`, fPath, po.namespace, po.name, issueNumber, runURL, issueNumber)
+Closes #%d.`, createdFile(), po.namespace, po.name, issueNumber, runURL, issueNumber)
 }
 
 func (po *providerOutput) File() string {

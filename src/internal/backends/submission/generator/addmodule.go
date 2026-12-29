@@ -27,18 +27,20 @@ func (po *moduleOutput) BranchName() string {
 }
 
 func (po *moduleOutput) PullRequestDescription(dataDir string, issueNumber int, runURL string) string {
-	var fPath string
-	var err error
-	fPath, err = filepath.Rel(dataDir, po.file)
-	if err == nil {
-		fPath = po.file
+	createdFile := func() string {
+		fPath, err := filepath.Rel(dataDir, po.file)
+		if err == nil {
+			return filepath.Join(filepath.Base(dataDir), fPath)
+		}
+		return po.file
 	}
+
 	return fmt.Sprintf(`Created %s for module %s/%s/%s.
 
 - **Source Issue:** #%d
 - **Created by:** [GitHub Actions Run](%s)
 
-Closes #%d.`, fPath, po.namespace, po.name, po.target, issueNumber, runURL, issueNumber)
+Closes #%d.`, createdFile(), po.namespace, po.name, po.target, issueNumber, runURL, issueNumber)
 }
 
 func (po *moduleOutput) InDataPath() []string {
