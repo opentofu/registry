@@ -44,7 +44,7 @@ Closes #%d.`, createdFile(), po.namespace, po.name, po.target, issueNumber, runU
 }
 
 func (po *moduleOutput) InDataPath() []string {
-	return []string{strings.ToLower(po.namespace[0:1]), po.namespace, po.name + ".json"}
+	return []string{strings.ToLower(po.namespace[0:1]), po.namespace, po.name, po.target + ".json"}
 }
 
 // ModuleFileGenerator generates a metadata file for a given module repository in a given directory.
